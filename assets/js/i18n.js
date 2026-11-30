@@ -51,7 +51,11 @@
 
     "#galeria .eyebrow": "Gallery",
     "#galeria .h2": "Every detail <em>matters</em>.",
-    ".g figcaption": ["Gourmet mini croissants", "Chef Dayline Valle", "Meatballs in sauce", "Appetizer station"],
+    ".g figcaption": [
+      "Charcuterie table", "Grazing board & desserts", "Meatballs in sauce", "Mini cinnamon rolls",
+      "Chef Dayline Valle", "Cheese board", "Appetizer station", "Fresh fruit",
+      "Fruit & brie", "Brie with honey", "Gourmet mini croissants"
+    ],
 
     "#chef .eyebrow": "The Chef",
     ".chef__quote": "“Every event is an opportunity to create a special moment for everyone who experiences it.”",
@@ -125,14 +129,25 @@
     "#menu": { "aria-label": "Main" },
     ".hero__pillars": { "aria-label": "Our commitment" },
     ".hero__photo img": { alt: "Chef Dayline Valle in a red chef coat, smiling with her arms crossed" },
-    ".intro__img img": { alt: "Platter of grapes, strawberries and blueberries garnished with an orchid" },
-    "#charcuterie img": { alt: "Brie cheese fanned out with cherry tomatoes and honey on a wooden board" },
+    ".intro__img img": { alt: "Charcuterie board with grapes, a salami rose, fruit and cheeses" },
+    "#charcuterie img": { alt: "Round bread bowl filled with dip, garnished with an orchid next to the Charcuterie sign" },
+    "#lightbox": { "aria-label": "Gallery" },
+    ".lightbox__close": { "aria-label": "Close" },
+    ".lightbox__prev": { "aria-label": "Previous" },
+    ".lightbox__next": { "aria-label": "Next" },
     ".g img": {
       alt: [
-        "Ham and cheese mini croissants topped with cherry tomatoes",
-        "Chef Dayline Valle smiling in her red chef coat",
+        "Charcuterie table with salami roses, grapes, cheeses, pistachios and orchids",
+        "Board of cheeses, fruit and cured meats next to dessert cups",
         "Meatballs in sauce served in a chafing dish with an orchid",
-        "Basket of croissants on a wooden crate next to cinnamon rolls"
+        "Glazed mini cinnamon rolls garnished with an orchid",
+        "Chef Dayline Valle smiling in her red chef coat",
+        "Round board of fanned cheeses with a pepperoni rose",
+        "Basket of croissants on a wooden crate next to cinnamon rolls",
+        "Platter of grapes, strawberries and blueberries garnished with an orchid",
+        "Platter of strawberries, blueberries, blackberries, grapes and orange next to brie",
+        "Brie cheese fanned out with cherry tomatoes and honey",
+        "Ham and cheese mini croissants topped with cherry tomatoes"
       ]
     },
     ".chef__photo img": { alt: "Portrait of Chef Dayline Valle" },

@@ -78,3 +78,65 @@ document.getElementById("year").textContent = new Date().getFullYear();
 // ---- Fecha mínima del formulario = hoy ----
 const fecha = document.querySelector('input[name="fecha"]');
 if (fecha) fecha.min = new Date().toISOString().split("T")[0];
+
+// ---- Visor de fotos de la galería ----
+(function lightbox() {
+  const box = document.getElementById("lightbox");
+  if (!box) return;
+  const figs = Array.from(document.querySelectorAll(".gallery__grid .g"));
+  const img = box.querySelector("img");
+  const cap = box.querySelector("figcaption");
+  let idx = 0, lastFocus = null;
+
+  const show = (i) => {
+    idx = (i + figs.length) % figs.length;
+    const src = figs[idx].querySelector("img");
+    img.src = src.currentSrc || src.src;
+    img.alt = src.alt;
+    cap.textContent = figs[idx].querySelector("figcaption").textContent;
+  };
+  const open = (i) => {
+    lastFocus = document.activeElement;
+    show(i);
+    box.hidden = false;
+    requestAnimationFrame(() => box.classList.add("is-open"));
+    document.body.style.overflow = "hidden";
+    box.querySelector(".lightbox__close").focus();
+    track("galeria_foto");
+  };
+  const close = () => {
+    box.classList.remove("is-open");
+    document.body.style.overflow = "";
+    setTimeout(() => { box.hidden = true; }, 250);
+    if (lastFocus) lastFocus.focus();
+  };
+
+  figs.forEach((f, i) => {
+    f.tabIndex = 0;
+    f.setAttribute("role", "button");
+    f.addEventListener("click", () => open(i));
+    f.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); }
+    });
+  });
+  box.querySelector(".lightbox__close").addEventListener("click", close);
+  box.querySelector(".lightbox__prev").addEventListener("click", () => show(idx - 1));
+  box.querySelector(".lightbox__next").addEventListener("click", () => show(idx + 1));
+  box.addEventListener("click", (e) => { if (e.target === box) close(); });
+  document.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(idx - 1);
+    if (e.key === "ArrowRight") show(idx + 1);
+  });
+
+  // Deslizar con el dedo en celular
+  let x0 = null;
+  box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+})();

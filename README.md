@@ -33,4 +33,4 @@ assets/img/         Fotos optimizadas (WebP) y logo transparente
 - El formulario envía el campo `idioma` (ES/EN) para saber en qué idioma responder.
 
 ## Pendientes
-- Añadir más fotos de comida a la galería cuando lleguen.
+- Historia real de Dayline y aprobación de la frase de la sección "La Chef".
