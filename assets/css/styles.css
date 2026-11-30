@@ -401,9 +401,11 @@ strong { font-weight: 500; color: var(--text); }
 }
 .review--feature blockquote { font-style: italic; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.35; }
 .review--feature figcaption { align-items: center; }
-.reviews__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.reviews__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.review--wide { grid-column: span 2; }
 .reviews__more { text-align: center; margin: 48px 0 0; }
 @media (max-width: 1024px) { .reviews__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .review--wide { grid-column: auto; } }
 @media (max-width: 600px) { .reviews__grid { grid-template-columns: 1fr; } .review blockquote { font-size: 20px; } }
 
 /* ---------- WhatsApp flotante (computadora) ---------- */
