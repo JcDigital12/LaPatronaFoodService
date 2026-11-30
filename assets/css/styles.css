@@ -381,6 +381,19 @@ strong { font-weight: 500; color: var(--text); }
 .footer__links a:hover { color: var(--gold-2); }
 .footer__copy { font-size: 13px; color: rgba(179, 168, 150, .6); margin: 0; }
 
+/* ---------- WhatsApp flotante (computadora) ---------- */
+.wa-float {
+  position: fixed; right: 28px; bottom: 28px; z-index: 45;
+  display: flex; align-items: center; gap: 10px;
+  height: 58px; padding: 0 22px 0 16px; border-radius: 40px;
+  background: #1fa855; color: #fff; text-decoration: none;
+  font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: 0 14px 34px -10px rgba(31, 168, 85, .6);
+  transition: transform .35s var(--ease), box-shadow .35s;
+}
+.wa-float svg { width: 28px; height: 28px; fill: currentColor; }
+.wa-float:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -12px rgba(31, 168, 85, .75); }
+
 /* ---------- Barra móvil ---------- */
 .mobilebar { display: none; }
 
@@ -441,6 +454,7 @@ strong { font-weight: 500; color: var(--text); }
   .g--wide { grid-column: span 2; }
   .g figcaption { opacity: 1; transform: none; font-size: 17px; padding: 30px 14px 12px; }
 
+  .wa-float { display: none; }
   .mobilebar {
     display: grid; grid-template-columns: 1fr 1fr 1.2fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
     background: rgba(13, 11, 10, .94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
