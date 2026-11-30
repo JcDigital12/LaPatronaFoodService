@@ -26,5 +26,11 @@ assets/img/         Fotos optimizadas (WebP) y logo transparente
 2. Pégalo en `assets/js/main.js` → `const GA_ID = "G-XXXXXXX";`
 3. Ya se registran como eventos los clics en: Llamar, WhatsApp, Email, Facebook, Cotizar y envío del formulario (atributo `data-track`).
 
+## Idiomas (ES / EN)
+- El español está en `index.html`; el inglés está en `assets/js/i18n.js`.
+- Si cambias un texto en español, cambia también su traducción en `i18n.js`.
+- Enlace directo en inglés: `index.html?lang=en`. La página recuerda el idioma elegido.
+- El formulario envía el campo `idioma` (ES/EN) para saber en qué idioma responder.
+
 ## Pendientes
 - Añadir más fotos de comida a la galería cuando lleguen.

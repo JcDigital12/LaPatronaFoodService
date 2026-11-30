@@ -22,11 +22,20 @@
   <main class="thanks">
     <div>
       <img src="assets/img/logo-transparente.webp" alt="La Patrona Food Service">
-      <p class="eyebrow">Solicitud recibida</p>
-      <h1 class="h2">¡Gracias por <em>escribirnos</em>!</h1>
-      <p>Recibimos los detalles de tu evento. La Chef Dayline Valle y su equipo te contactarán muy pronto con una propuesta personalizada.</p>
-      <a class="btn btn--gold" href="index.html">Volver al inicio</a>
+      <p class="eyebrow" data-en="Request received">Solicitud recibida</p>
+      <h1 class="h2" data-en="Thank you for <em>reaching out</em>!">¡Gracias por <em>escribirnos</em>!</h1>
+      <p data-en="We received your event details. Chef Dayline Valle and her team will contact you very soon with a personalized proposal.">Recibimos los detalles de tu evento. La Chef Dayline Valle y su equipo te contactarán muy pronto con una propuesta personalizada.</p>
+      <a class="btn btn--gold" href="index.html" data-en="Back to home">Volver al inicio</a>
     </div>
   </main>
+  <script>
+    try {
+      if (localStorage.getItem("lang") === "en") {
+        document.documentElement.lang = "en";
+        document.title = "Thank you! · La Patrona Food Service";
+        document.querySelectorAll("[data-en]").forEach(function (el) { el.innerHTML = el.dataset.en; });
+      }
+    } catch (e) {}
+  </script>
 </body>
 </html>

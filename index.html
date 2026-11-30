@@ -54,6 +54,10 @@
       <a href="#testimonios">Testimonios</a>
       <a href="#cotizar" class="btn btn--gold btn--sm" data-track="nav_cotizar">Cotizar evento</a>
     </nav>
+    <div class="lang" role="group" aria-label="Idioma">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
     <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
       <span></span><span></span>
     </button>
@@ -362,6 +366,7 @@
 
     <form class="form reveal" name="cotizacion" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="empresa-web">
       <input type="hidden" name="form-name" value="cotizacion">
+      <input type="hidden" name="idioma" value="ES">
       <p class="hp"><label>No llenar: <input name="empresa-web"></label></p>
 
       <div class="form__row">
@@ -383,12 +388,12 @@
           <span>Tipo de evento *</span>
           <select name="tipo_evento" required>
             <option value="" disabled selected>Selecciona…</option>
-            <option>Familiar</option>
-            <option>Corporativo</option>
-            <option>Privado</option>
-            <option>Boda</option>
-            <option>Cumpleaños</option>
-            <option>Otro</option>
+            <option value="Familiar">Familiar</option>
+            <option value="Corporativo">Corporativo</option>
+            <option value="Privado">Privado</option>
+            <option value="Boda">Boda</option>
+            <option value="Cumpleaños">Cumpleaños</option>
+            <option value="Otro">Otro</option>
           </select>
         </label>
         <label class="field">
@@ -459,5 +464,6 @@
 </a>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
 </body>
 </html>
