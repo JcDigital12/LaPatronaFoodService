@@ -417,9 +417,9 @@ strong { font-weight: 500; color: var(--text); }
   .nav__links a:not(.btn) { font-family: var(--serif); font-size: 34px; letter-spacing: 0; text-transform: none; color: var(--text); }
   .nav.is-open .nav__links { opacity: 1; pointer-events: auto; }
 
-  .hero { padding: 110px 0 60px; }
+  .hero { padding: 100px 0 60px; }
   .hero__grid, .intro__grid, .chef__grid, .quote__grid { grid-template-columns: 1fr; }
-  .hero__photo { order: -1; justify-self: center; max-width: 360px; }
+  .hero__photo { order: -1; justify-self: center; max-width: 270px; }
   .hero__photo img { aspect-ratio: 4/4.4; object-position: center 20%; }
   .hero__photo::before { inset: -12px 12px 12px -12px; }
   .hero__badge { left: -6px; bottom: 26px; padding: 12px 18px; }
