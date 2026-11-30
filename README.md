@@ -27,6 +27,5 @@ assets/img/         Fotos optimizadas (WebP) y logo transparente
 3. Ya se registran como eventos los clics en: Llamar, WhatsApp, Email, Facebook, Cotizar y envío del formulario (atributo `data-track`).
 
 ## Pendientes
-- Enlace exacto de la página de Facebook (hoy apunta a una búsqueda en Facebook).
 - Confirmar que el 787-922-6021 tiene WhatsApp.
 - Añadir más fotos de comida a la galería cuando lleguen.
