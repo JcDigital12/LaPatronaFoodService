@@ -381,6 +381,31 @@ strong { font-weight: 500; color: var(--text); }
 .footer__links a:hover { color: var(--gold-2); }
 .footer__copy { font-size: 13px; color: rgba(179, 168, 150, .6); margin: 0; }
 
+/* ---------- TESTIMONIOS ---------- */
+.reviews { background: var(--bg); }
+.reviews__score { color: var(--muted); margin: 0; letter-spacing: .04em; }
+.reviews__pct { font-family: var(--serif); font-size: 30px; color: var(--gold-2); margin-right: 6px; }
+.review {
+  margin: 0; padding: clamp(28px, 3vw, 40px); border: 1px solid var(--line); border-radius: 2px;
+  background: var(--bg-2); display: flex; flex-direction: column; gap: 18px;
+}
+.review blockquote { margin: 0; font-family: var(--serif); font-size: 22px; line-height: 1.4; color: var(--text); flex: 1; }
+.review figcaption { display: flex; flex-direction: column; font-size: 14px; }
+.review figcaption strong { font-weight: 500; letter-spacing: .04em; }
+.review figcaption span { color: var(--gold); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; margin-top: 2px; }
+.stars { color: var(--gold); letter-spacing: .3em; font-size: 14px; }
+.review--feature {
+  text-align: center; align-items: center; max-width: 900px; margin: 0 auto 24px;
+  background: linear-gradient(160deg, rgba(209, 173, 92, .10), transparent 60%), var(--bg-2);
+  padding: clamp(36px, 5vw, 64px);
+}
+.review--feature blockquote { font-style: italic; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.35; }
+.review--feature figcaption { align-items: center; }
+.reviews__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.reviews__more { text-align: center; margin: 48px 0 0; }
+@media (max-width: 1024px) { .reviews__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .reviews__grid { grid-template-columns: 1fr; } .review blockquote { font-size: 20px; } }
+
 /* ---------- WhatsApp flotante (computadora) ---------- */
 .wa-float {
   position: fixed; right: 28px; bottom: 28px; z-index: 45;
