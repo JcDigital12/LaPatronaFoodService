@@ -16,6 +16,8 @@ assets/img/         Fotos optimizadas (WebP) y logo transparente
 3. Opcional: **Domain management** → conecta un dominio propio (ej. `lapatronafoodservice.com`).
 
 ## Formulario de cotización
+- Publicado en https://lapatronafoodservice.netlify.app (Netlify, conectado a esta rama).
+- La detección de formularios debe estar activada en Netlify (Forms → Enable form detection).
 - Usa **Netlify Forms** (ya configurado en `index.html`, formulario `cotizacion`).
 - Las solicitudes se ven en Netlify → **Forms**.
 - Para recibirlas por email: Netlify → **Site configuration → Forms → Form notifications → Add notification → Email** → `patronafoodservice@gmail.com`.
