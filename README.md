@@ -25,7 +25,7 @@ assets/img/         Fotos optimizadas (WebP) y logo transparente
 
 ## Email con diseño (Resend)
 - `netlify/functions/submission-created.mjs` envía cada solicitud como un email con el logo y los colores de la marca.
-- Necesita la variable `RESEND_API_KEY` en Netlify (Project configuration → Environment variables). Sin ella no hace nada.
+- Necesita la variable `RESEND_API_KEY` en Netlify (Project configuration → Environment variables, valor en "Production"). Sin ella no hace nada.
 - Opcionales: `NOTIFY_EMAIL` (por defecto patronafoodservice@gmail.com) y `FROM_EMAIL` (por defecto `La Patrona <onboarding@resend.dev>`).
 - Sin dominio propio verificado, Resend solo deja enviar al email con el que se creó la cuenta de Resend.
 
