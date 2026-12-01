@@ -33,4 +33,4 @@ assets/img/         Fotos optimizadas (WebP) y logo transparente
 - El formulario envía el campo `idioma` (ES/EN) para saber en qué idioma responder.
 
 ## Pendientes
-- Historia real de Dayline y aprobación de la frase de la sección "La Chef".
+- Historia real de Dayline para la sección "La Chef".

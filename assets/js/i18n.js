@@ -58,7 +58,7 @@
     ],
 
     "#chef .eyebrow": "The Chef",
-    ".chef__quote": "“Every event is an opportunity to create a special moment for everyone who experiences it.”",
+    ".chef__quote": "“Flavor and Faith in every dish.”",
     ".chef__copy > p:not(.eyebrow):not(.chef__quote)": [
       "Behind La Patrona is Chef Dayline Valle, who personally leads every service. Her signature is in what you see and what you taste: elegant presentations, well-crafted flavors and customer care that leaves every host feeling relaxed and in good hands.",
       "From an intimate gathering to a corporate event, her approach is the same: listen to what you envision and turn it into a culinary experience worthy of your occasion."
