@@ -23,6 +23,12 @@ assets/img/         Fotos optimizadas (WebP) y logo transparente
 - Para recibirlas por email: Netlify → **Site configuration → Forms → Form notifications → Add notification → Email** → `patronafoodservice@gmail.com`.
 - Se pueden exportar a CSV o conectar a Google Sheets (vía Zapier/Make).
 
+## Email con diseño (Resend)
+- `netlify/functions/submission-created.mjs` envía cada solicitud como un email con el logo y los colores de la marca.
+- Necesita la variable `RESEND_API_KEY` en Netlify (Project configuration → Environment variables). Sin ella no hace nada.
+- Opcionales: `NOTIFY_EMAIL` (por defecto patronafoodservice@gmail.com) y `FROM_EMAIL` (por defecto `La Patrona <onboarding@resend.dev>`).
+- Sin dominio propio verificado, Resend solo deja enviar al email con el que se creó la cuenta de Resend.
+
 ## Estadísticas (Google Analytics 4)
 1. Crea una propiedad en https://analytics.google.com y copia el ID de medición (`G-XXXXXXX`).
 2. Pégalo en `assets/js/main.js` → `const GA_ID = "G-XXXXXXX";`
