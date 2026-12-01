@@ -550,3 +550,6 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
   .gallery__grid { grid-auto-rows: 160px; }
   .g--tall { grid-row: span 2; }
 }
+
+/* ---------- Ocultar la etiqueta "Powered by Netlify" (tapa los botones de contacto) ---------- */
+#nl-badge-frame { display: none !important; }
