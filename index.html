@@ -394,27 +394,26 @@
 
     <form class="form reveal" name="cotizacion" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="empresa-web">
       <input type="hidden" name="form-name" value="cotizacion">
-      <input type="hidden" name="idioma" value="ES">
       <p class="hp"><label>No llenar: <input name="empresa-web"></label></p>
 
       <div class="form__row">
         <label class="field">
           <span>Nombre completo *</span>
-          <input type="text" name="nombre" autocomplete="name" required>
+          <input type="text" name="Nombre" autocomplete="name" required>
         </label>
         <label class="field">
           <span>Teléfono *</span>
-          <input type="tel" name="telefono" autocomplete="tel" inputmode="tel" required>
+          <input type="tel" name="Teléfono" autocomplete="tel" inputmode="tel" required>
         </label>
       </div>
       <label class="field">
         <span>Email *</span>
-        <input type="email" name="email" autocomplete="email" required>
+        <input type="email" name="Email" autocomplete="email" required>
       </label>
       <div class="form__row">
         <label class="field">
           <span>Tipo de evento *</span>
-          <select name="tipo_evento" required>
+          <select name="Tipo de evento" required>
             <option value="" disabled selected>Selecciona…</option>
             <option value="Familiar">Familiar</option>
             <option value="Corporativo">Corporativo</option>
@@ -426,34 +425,38 @@
         </label>
         <label class="field">
           <span>Fecha del evento</span>
-          <input type="date" name="fecha">
+          <input type="date" id="fecha">
+          <input type="hidden" name="Fecha del evento">
         </label>
       </div>
       <div class="form__row">
         <label class="field">
           <span>Cantidad de invitados</span>
-          <input type="number" name="invitados" min="1" inputmode="numeric">
+          <input type="number" name="Invitados" min="1" inputmode="numeric">
         </label>
         <label class="field">
           <span>Pueblo / lugar</span>
-          <input type="text" name="lugar">
+          <input type="text" name="Lugar">
         </label>
       </div>
 
       <fieldset class="chips">
         <legend>Servicios de interés</legend>
-        <label><input type="checkbox" name="servicios" value="Catering"><span>Catering</span></label>
-        <label><input type="checkbox" name="servicios" value="Estación de café"><span>Estación de café</span></label>
-        <label><input type="checkbox" name="servicios" value="Charcuterie Mobile Bar"><span>Charcuterie Bar</span></label>
-        <label><input type="checkbox" name="servicios" value="Estación de entremeses"><span>Entremeses</span></label>
-        <label><input type="checkbox" name="servicios" value="Cóctel de bienvenida"><span>Cóctel de bienvenida</span></label>
-        <label><input type="checkbox" name="servicios" value="Bandejas personalizadas"><span>Bandejas</span></label>
+        <label><input type="checkbox" data-servicio value="Catering"><span>Catering</span></label>
+        <label><input type="checkbox" data-servicio value="Estación de café"><span>Estación de café</span></label>
+        <label><input type="checkbox" data-servicio value="Charcuterie Mobile Bar"><span>Charcuterie Bar</span></label>
+        <label><input type="checkbox" data-servicio value="Estación de entremeses"><span>Entremeses</span></label>
+        <label><input type="checkbox" data-servicio value="Cóctel de bienvenida"><span>Cóctel de bienvenida</span></label>
+        <label><input type="checkbox" data-servicio value="Bandejas personalizadas"><span>Bandejas</span></label>
       </fieldset>
+      <input type="hidden" name="Servicios">
 
       <label class="field">
         <span>Cuéntanos más de tu evento</span>
-        <textarea name="mensaje" rows="4"></textarea>
+        <textarea name="Mensaje" rows="4"></textarea>
       </label>
+
+      <input type="hidden" name="Idioma del cliente" value="Español">
 
       <button type="submit" class="btn btn--gold btn--block" data-track="form_enviar">Enviar solicitud</button>
       <p class="form__note">Te responderemos lo antes posible. Tus datos solo se usan para contactarte sobre tu evento.</p>

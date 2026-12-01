@@ -32,7 +32,7 @@ assets/img/         Fotos optimizadas (WebP) y logo transparente
 - El español está en `index.html`; el inglés está en `assets/js/i18n.js`.
 - Si cambias un texto en español, cambia también su traducción en `i18n.js`.
 - Enlace directo en inglés: `index.html?lang=en`. La página recuerda el idioma elegido.
-- El formulario envía el campo `idioma` (ES/EN) para saber en qué idioma responder.
+- El formulario envía el campo "Idioma del cliente" (Español/Inglés) para saber en qué idioma responder.
 
 ## Pendientes
 - Historia real de Dayline para la sección "La Chef".

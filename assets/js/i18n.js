@@ -204,8 +204,8 @@
     const year = document.getElementById("year");
     if (year) year.textContent = new Date().getFullYear();
 
-    const hidden = document.querySelector('input[name="idioma"]');
-    if (hidden) hidden.value = en ? "EN" : "ES";
+    const hidden = document.querySelector('input[name="Idioma del cliente"]');
+    if (hidden) hidden.value = en ? "Inglés" : "Español";
 
     document.querySelectorAll(".lang button").forEach((b) =>
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang))

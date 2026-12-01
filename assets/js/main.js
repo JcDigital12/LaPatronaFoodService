@@ -76,8 +76,28 @@ if ("IntersectionObserver" in window) {
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // ---- Fecha mínima del formulario = hoy ----
-const fecha = document.querySelector('input[name="fecha"]');
+const fecha = document.getElementById("fecha");
 if (fecha) fecha.min = new Date().toISOString().split("T")[0];
+
+// ---- Formulario: deja los datos claros y fáciles de leer para Dayline ----
+// (fecha escrita en español y servicios separados por comas)
+const form = document.querySelector('form[name="cotizacion"]');
+if (form) {
+  form.addEventListener("submit", () => {
+    const f = form.querySelector('input[name="Fecha del evento"]');
+    if (fecha && fecha.value) {
+      const [y, m, d] = fecha.value.split("-").map(Number);
+      const txt = new Date(y, m - 1, d).toLocaleDateString("es-PR", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+      f.value = txt.charAt(0).toUpperCase() + txt.slice(1);
+    } else {
+      f.value = "Por definir";
+    }
+    const elegidos = [...form.querySelectorAll("[data-servicio]:checked")].map((c) => c.value);
+    form.querySelector('input[name="Servicios"]').value = elegidos.length ? elegidos.join(", ") : "No especificó";
+  });
+}
 
 // ---- Visor de fotos de la galería ----
 (function lightbox() {
