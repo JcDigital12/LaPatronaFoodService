@@ -603,3 +603,16 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
 
 /* ---------- Ocultar la etiqueta "Powered by Netlify" (tapa los botones de contacto) ---------- */
 #nl-badge-frame { display: none !important; }
+
+/* ---------- Celulares pequeños (iPhone SE y similares) ---------- */
+@media (max-width: 400px) {
+  .nav__inner { gap: 8px; }
+  .nav__brand img { height: 44px; }
+  .lang { margin-right: 6px; }
+  .lang button { padding: 6px 9px; }
+  .nav__toggle { width: 42px; height: 42px; }
+  .feature { grid-template-columns: minmax(0, 1fr); }
+  .btn { white-space: normal; text-align: center; height: auto; min-height: var(--h); padding-top: 12px; padding-bottom: 12px; }
+  .hero__copy .eyebrow { font-size: 11px; letter-spacing: .14em; }
+  .hero__proof-t { font-size: 13px; }
+}
