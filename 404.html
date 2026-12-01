@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · La Patrona Food Service</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <style>
+    .thanks { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 40px 16px;
+      background: radial-gradient(ellipse 60% 60% at 50% 40%, rgba(209,173,92,.12), transparent 70%), var(--bg); }
+    .thanks img { width: 150px; margin: 0 auto 30px; }
+    .thanks p { color: var(--muted); max-width: 480px; margin: 0 auto 36px; }
+    .thanks .eyebrow::after { content: ""; width: 34px; height: 1px; background: currentColor; }
+  </style>
+</head>
+<body>
+  <main class="thanks">
+    <div>
+      <img src="/assets/img/logo-transparente.webp" alt="La Patrona Food Service">
+      <p class="eyebrow" data-en="Error 404">Error 404</p>
+      <h1 class="h2" data-en="This page is <em>not on the menu</em>.">Esta página no está <em>en el menú</em>.</h1>
+      <p data-en="The link you opened doesn’t exist or has changed. Head back home to see our services and request your quote.">El enlace que abriste no existe o cambió. Vuelve al inicio para ver nuestros servicios y pedir tu cotización.</p>
+      <a class="btn btn--gold" href="/" data-en="Back to home">Volver al inicio</a>
+    </div>
+  </main>
+  <script>
+    try {
+      if (localStorage.getItem("lang") === "en") {
+        document.documentElement.lang = "en";
+        document.title = "Page not found · La Patrona Food Service";
+        document.querySelectorAll("[data-en]").forEach(function (el) { el.innerHTML = el.dataset.en; });
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>

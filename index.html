@@ -9,11 +9,20 @@
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/favicon.png">
 
+  <link rel="canonical" href="https://lapatronafoodservice.netlify.app/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="La Patrona Food Service">
+  <meta property="og:url" content="https://lapatronafoodservice.netlify.app/">
   <meta property="og:title" content="La Patrona Food Service · Chef Dayline Valle">
-  <meta property="og:description" content="Calidad, elegancia y sabor en cada detalle. Catering para eventos familiares, corporativos y privados.">
-  <meta property="og:image" content="assets/img/dayline-portada.jpg">
+  <meta property="og:description" content="Sabor y Fe en cada plato. Catering, Charcuterie Mobile Bar y experiencias gastronómicas para eventos familiares, corporativos y privados en Puerto Rico.">
+  <meta property="og:image" content="https://lapatronafoodservice.netlify.app/assets/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="La Patrona Food Service: Sabor y Fe en cada plato">
   <meta property="og:locale" content="es_PR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lapatronafoodservice.netlify.app/assets/img/compartir.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +38,10 @@
     "founder": { "@type": "Person", "name": "Dayline Valle", "jobTitle": "Chef" },
     "telephone": "+1-787-922-6021",
     "email": "patronafoodservice@gmail.com",
-    "image": "assets/img/dayline-portada.jpg",
+    "image": "https://lapatronafoodservice.netlify.app/assets/img/compartir.jpg",
+    "url": "https://lapatronafoodservice.netlify.app/",
+    "logo": "https://lapatronafoodservice.netlify.app/assets/img/logo-email.png",
+    "slogan": "Sabor y Fe en cada plato",
     "areaServed": "Puerto Rico",
     "sameAs": ["https://www.facebook.com/share/1MUsWC72hx/", "https://www.instagram.com/lapatronafoodservice/"],
     "servesCuisine": ["Catering", "Charcuterie", "Entremeses"]
@@ -86,14 +98,15 @@
           787-922-6021
         </a>
       </div>
-      <ul class="hero__pillars reveal" aria-label="Nuestro compromiso">
-        <li>Calidad</li><li>Elegancia</li><li>Sabor</li>
-      </ul>
+      <a href="#testimonios" class="hero__proof reveal">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span class="hero__proof-t"><strong>100% recomendada</strong> en Facebook</span>
+      </a>
     </div>
 
     <figure class="hero__photo reveal">
       <picture>
-        <source srcset="assets/img/dayline-portada.webp" type="image/webp">
+        <source srcset="assets/img/dayline-portada-800.webp 534w, assets/img/dayline-portada.webp 1068w" sizes="(max-width: 880px) 270px, 470px" type="image/webp">
         <img src="assets/img/dayline-portada.jpg" alt="Chef Dayline Valle con filipina roja, sonriendo con los brazos cruzados" width="1068" height="1600" fetchpriority="high">
       </picture>
       <figcaption class="hero__badge">
@@ -118,7 +131,7 @@
 <section class="section intro">
   <div class="container intro__grid">
     <div class="intro__img reveal">
-      <img src="assets/img/tabla-uvas.webp" alt="Tabla de charcutería con uvas, rosa de salami, frutas y quesos" loading="lazy" width="1200" height="1600">
+      <img src="assets/img/frutas.webp" sizes="(max-width: 880px) 100vw, 560px" srcset="assets/img/frutas-800.webp 800w, assets/img/frutas.webp 1600w" alt="Bandeja de uvas, fresas y arándanos decorada con orquídea" loading="lazy" width="1600" height="1067">
     </div>
     <div class="intro__copy reveal">
       <p class="eyebrow">Quiénes somos</p>
@@ -131,6 +144,11 @@
         Nuestro compromiso es ofrecer <span class="gold">calidad, elegancia y sabor</span>, cuidando cada
         detalle para hacer de cada actividad una experiencia especial.
       </p>
+      <ul class="facts">
+        <li><span class="facts__n">100%</span><span class="facts__t">de clientes la recomiendan en Facebook</span></li>
+        <li><span class="facts__n">3</span><span class="facts__t">tipos de eventos: familiares, corporativos y privados</span></li>
+        <li><span class="facts__n">6</span><span class="facts__t">servicios para armar tu evento a la medida</span></li>
+      </ul>
       <a href="#servicios" class="link-arrow">Ver servicios <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -189,7 +207,7 @@
 <!-- ============ CHARCUTERIE FEATURE ============ -->
 <section class="feature" id="charcuterie">
   <div class="feature__media reveal">
-    <img src="assets/img/pan-charcuterie.webp" alt="Pan redondo relleno de dip decorado con orquídea junto al letrero de Charcuterie" loading="lazy" width="1068" height="1600">
+    <img src="assets/img/pan-charcuterie.webp" sizes="(max-width: 880px) 100vw, 50vw" srcset="assets/img/pan-charcuterie-800.webp 800w, assets/img/pan-charcuterie.webp 1068w" alt="Pan redondo relleno de dip decorado con orquídea junto al letrero de Charcuterie" loading="lazy" width="1068" height="1600">
   </div>
   <div class="feature__copy reveal">
     <p class="eyebrow">Servicio insignia</p>
@@ -216,47 +234,43 @@
     </header>
     <div class="gallery__grid">
       <figure class="g g--wide reveal">
-        <img src="assets/img/charcuterie-mesa.webp" alt="Mesa de charcutería con rosas de salami, uvas, quesos, pistachos y orquídeas" loading="lazy" width="1600" height="1068">
+        <img src="assets/img/charcuterie-mesa.webp" srcset="assets/img/charcuterie-mesa-800.webp 800w, assets/img/charcuterie-mesa.webp 1600w" sizes="(max-width: 880px) 100vw, 760px" alt="Mesa de charcutería con rosas de salami, uvas, quesos, pistachos y orquídeas" loading="lazy" width="1600" height="1068">
         <figcaption>Mesa de charcutería</figcaption>
       </figure>
       <figure class="g g--tall reveal">
-        <img src="assets/img/tabla-quesos.webp" alt="Tabla de quesos, frutas y embutidos junto a postres en vasito" loading="lazy" width="1200" height="1600">
+        <img src="assets/img/tabla-quesos.webp" srcset="assets/img/tabla-quesos-800.webp 800w, assets/img/tabla-quesos.webp 1200w" sizes="(max-width: 880px) 50vw, 380px" alt="Tabla de quesos, frutas y embutidos junto a postres en vasito" loading="lazy" width="1200" height="1600">
         <figcaption>Grazing board y postres</figcaption>
       </figure>
       <figure class="g reveal">
-        <img src="assets/img/albondigas.webp" alt="Albóndigas en salsa servidas en chafing dish con orquídea" loading="lazy" width="1600" height="1067">
+        <img src="assets/img/albondigas.webp" srcset="assets/img/albondigas-800.webp 800w, assets/img/albondigas.webp 1600w" sizes="(max-width: 880px) 50vw, 380px" alt="Albóndigas en salsa servidas en chafing dish con orquídea" loading="lazy" width="1600" height="1067">
         <figcaption>Albóndigas en salsa</figcaption>
       </figure>
       <figure class="g reveal">
-        <img src="assets/img/rollos-canela.webp" alt="Mini rollos de canela glaseados decorados con orquídea" loading="lazy" width="1600" height="1068">
-        <figcaption>Mini rollos de canela</figcaption>
-      </figure>
-      <figure class="g g--tall reveal">
-        <img src="assets/img/dayline-alterna.webp" alt="Chef Dayline Valle sonriendo con su filipina roja" loading="lazy" width="1068" height="1600">
-        <figcaption>La Chef Dayline Valle</figcaption>
-      </figure>
-      <figure class="g g--wide reveal">
-        <img src="assets/img/quesos-pepperoni.webp" alt="Tabla redonda de quesos en abanico con rosa de pepperoni" loading="lazy" width="1600" height="1068">
-        <figcaption>Tabla de quesos</figcaption>
-      </figure>
-      <figure class="g reveal">
-        <img src="assets/img/croissants-canasta.webp" alt="Canasta de croissants sobre caja de madera junto a rollos de canela" loading="lazy" width="1600" height="1067">
+        <img src="assets/img/croissants-canasta.webp" srcset="assets/img/croissants-canasta-800.webp 800w, assets/img/croissants-canasta.webp 1600w" sizes="(max-width: 880px) 50vw, 380px" alt="Canasta de croissants sobre caja de madera junto a rollos de canela" loading="lazy" width="1600" height="1067">
         <figcaption>Estación de entremeses</figcaption>
       </figure>
-      <figure class="g reveal">
-        <img src="assets/img/frutas.webp" alt="Bandeja de uvas, fresas y arándanos decorada con orquídea" loading="lazy" width="1600" height="1067">
-        <figcaption>Frutas frescas</figcaption>
+      <figure class="g g--tall reveal">
+        <img src="assets/img/tabla-uvas.webp" srcset="assets/img/tabla-uvas-800.webp 800w, assets/img/tabla-uvas.webp 1200w" sizes="(max-width: 880px) 50vw, 380px" alt="Tabla de charcutería con uvas, rosa de salami, frutas y quesos" loading="lazy" width="1200" height="1600">
+        <figcaption>Tabla de charcutería</figcaption>
       </figure>
       <figure class="g g--wide reveal">
-        <img src="assets/img/frutas-bandeja.webp" alt="Bandeja de fresas, arándanos, moras, uvas y naranja junto a queso brie" loading="lazy" width="1600" height="1068">
+        <img src="assets/img/quesos-pepperoni.webp" srcset="assets/img/quesos-pepperoni-800.webp 800w, assets/img/quesos-pepperoni.webp 1600w" sizes="(max-width: 880px) 100vw, 760px" alt="Tabla redonda de quesos en abanico con rosa de pepperoni" loading="lazy" width="1600" height="1068">
+        <figcaption>Tabla de quesos</figcaption>
+      </figure>
+      <figure class="g g--wide reveal">
+        <img src="assets/img/rollos-canela.webp" srcset="assets/img/rollos-canela-800.webp 800w, assets/img/rollos-canela.webp 1600w" sizes="(max-width: 880px) 100vw, 760px" alt="Mini rollos de canela glaseados decorados con orquídea" loading="lazy" width="1600" height="1068">
+        <figcaption>Mini rollos de canela</figcaption>
+      </figure>
+      <figure class="g g--wide reveal">
+        <img src="assets/img/frutas-bandeja.webp" srcset="assets/img/frutas-bandeja-800.webp 800w, assets/img/frutas-bandeja.webp 1600w" sizes="(max-width: 880px) 100vw, 760px" alt="Bandeja de fresas, arándanos, moras, uvas y naranja junto a queso brie" loading="lazy" width="1600" height="1068">
         <figcaption>Frutas y brie</figcaption>
       </figure>
       <figure class="g g--tall reveal">
-        <img src="assets/img/brie.webp" alt="Queso brie servido en abanico con tomates cherry y miel" loading="lazy" width="1067" height="1600">
+        <img src="assets/img/brie.webp" srcset="assets/img/brie-800.webp 800w, assets/img/brie.webp 1067w" sizes="(max-width: 880px) 50vw, 380px" alt="Queso brie servido en abanico con tomates cherry y miel" loading="lazy" width="1067" height="1600">
         <figcaption>Brie con miel</figcaption>
       </figure>
       <figure class="g g--wide reveal">
-        <img src="assets/img/croissants-detalle.webp" alt="Mini croissants de jamón y queso con tomate cherry" loading="lazy" width="1600" height="1067">
+        <img src="assets/img/croissants-detalle.webp" srcset="assets/img/croissants-detalle-800.webp 800w, assets/img/croissants-detalle.webp 1600w" sizes="(max-width: 880px) 100vw, 760px" alt="Mini croissants de jamón y queso con tomate cherry" loading="lazy" width="1600" height="1067">
         <figcaption>Mini croissants gourmet</figcaption>
       </figure>
     </div>
@@ -267,7 +281,7 @@
 <section class="section chef" id="chef">
   <div class="container chef__grid">
     <figure class="chef__photo reveal">
-      <img src="assets/img/dayline-retrato.webp" alt="Retrato de la Chef Dayline Valle" loading="lazy" width="1068" height="1600">
+      <img src="assets/img/dayline-retrato.webp" sizes="(max-width: 880px) 420px, 460px" srcset="assets/img/dayline-retrato-800.webp 800w, assets/img/dayline-retrato.webp 1068w" alt="Retrato de la Chef Dayline Valle" loading="lazy" width="1068" height="1600">
     </figure>
     <div class="chef__copy reveal">
       <p class="eyebrow">La Chef</p>
@@ -357,7 +371,9 @@
       <p class="eyebrow">Cotización</p>
       <h2 class="h2">Hagamos tu evento <em>inolvidable</em>.</h2>
       <p>Completa el formulario y te contactaremos con una propuesta personalizada. Si prefieres, llámanos o escríbenos directamente.</p>
+    </div>
 
+    <div class="quote__contacts reveal">
       <ul class="contact-list">
         <li>
           <a href="tel:+17879226021" data-track="contacto_llamar">
@@ -470,7 +486,13 @@
 <footer class="footer">
   <div class="container footer__inner">
     <img class="footer__logo" src="assets/img/logo-transparente.webp" alt="La Patrona Food Service" width="681" height="700" loading="lazy">
-    <p class="footer__tag">Calidad · Elegancia · Sabor</p>
+    <p class="footer__tag">Sabor y Fe en cada plato</p>
+    <div class="footer__social">
+      <a href="https://wa.me/17879226021" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.6 11.6 0 0 1-4.5-4c-.6-.8-1-1.8-1-2.7 0-1.2.6-1.8.9-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg></a>
+      <a href="https://www.instagram.com/lapatronafoodservice/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 8c0-1.6-.4-3-1.6-4.2S17.6 2.1 16 2.1C14.4 2 9.6 2 8 2.1c-1.6 0-3 .4-4.2 1.6S2.1 6.4 2.1 8C2 9.6 2 14.4 2.1 16c0 1.6.4 3 1.6 4.2s2.6 1.6 4.2 1.7c1.6.1 6.4.1 8 0 1.6 0 3-.4 4.2-1.7 1.2-1.2 1.6-2.6 1.6-4.2.1-1.6.1-6.4.2-8zm-2.1 9.7a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.3 4.5C7.6 4 10.6 4.1 12 4.1s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a>
+      <a href="https://www.facebook.com/share/1MUsWC72hx/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8z"/></svg></a>
+      <a href="mailto:patronafoodservice@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3z"/></svg></a>
+    </div>
     <nav class="footer__links" aria-label="Contacto">
       <a href="tel:+17879226021">787-922-6021</a>
       <a href="mailto:patronafoodservice@gmail.com">patronafoodservice@gmail.com</a>

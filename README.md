@@ -42,3 +42,4 @@ assets/img/         Fotos optimizadas (WebP) y logo transparente
 
 ## Pendientes
 - Historia real de Dayline para la sección "La Chef".
+- Cuando haya dominio propio: cambiar la URL en index.html (canonical, og:url, og:image), robots.txt, sitemap.xml y SITE en la función de email.

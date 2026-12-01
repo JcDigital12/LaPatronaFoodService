@@ -41,14 +41,14 @@ a { color: inherit; }
 .skip:focus { left: 8px; }
 
 .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
-.section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
+.section { padding: clamp(64px, 7.5vw, 108px) 0; position: relative; }
 
 /* ---------- Tipografía ---------- */
 .eyebrow {
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: .32em;
+  letter-spacing: .3em;
   text-transform: uppercase;
   color: var(--gold);
   margin: 0 0 22px;
@@ -70,7 +70,7 @@ em { font-style: italic; color: var(--gold-2); }
 .gold { color: var(--gold-2); }
 strong { font-weight: 500; color: var(--text); }
 
-.section__head { text-align: center; max-width: 720px; margin: 0 auto clamp(48px, 6vw, 76px); }
+.section__head { text-align: center; max-width: 720px; margin: 0 auto clamp(36px, 4.5vw, 56px); }
 .section__head .eyebrow::after { content: ""; width: 34px; height: 1px; background: currentColor; }
 .section__sub { color: var(--muted); margin: 0; }
 
@@ -174,12 +174,12 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
   mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent);
 }
 .hero__grid {
-  display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(40px, 6vw, 90px);
+  display: grid; grid-template-columns: 1.3fr .7fr; gap: clamp(40px, 5vw, 72px);
   align-items: center; position: relative;
 }
 .hero__title {
   font-family: var(--serif); font-weight: 400;
-  font-size: clamp(50px, 7.6vw, 104px);
+  font-size: clamp(46px, 6.1vw, 88px);
   line-height: .98; letter-spacing: -.02em; margin: 0 0 30px;
 }
 .hero__lead { font-size: clamp(17px, 1.4vw, 19px); color: var(--muted); max-width: 520px; margin: 0 0 40px; }
@@ -189,6 +189,15 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
   font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--gold-2);
 }
 .hero__pillars li + li::before { content: "·"; margin: 0 18px; color: var(--gold-3); }
+.hero__proof {
+  display: inline-flex; align-items: center; gap: 14px; text-decoration: none;
+  padding: 12px 20px 12px 16px; border: 1px solid var(--line); border-radius: 40px;
+  background: rgba(13, 11, 10, .5); transition: border-color .3s;
+}
+.hero__proof:hover { border-color: var(--gold); }
+.hero__proof .stars { font-size: 16px; letter-spacing: .15em; }
+.hero__proof-t { font-size: 15px; color: var(--muted); }
+.hero__proof-t strong { color: var(--text); font-weight: 500; }
 
 .hero__photo { margin: 0; position: relative; justify-self: end; width: 100%; max-width: 470px; }
 .hero__photo::before {
@@ -205,7 +214,7 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
   border: 1px solid var(--line); padding: 18px 26px; border-radius: 2px;
   display: flex; flex-direction: column;
 }
-.hero__badge-k { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.hero__badge-k { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
 .hero__badge-v { font-family: var(--serif); font-size: 28px; line-height: 1.2; }
 
 /* ---------- MARQUEE ---------- */
@@ -230,6 +239,10 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
   border-right: 1px solid var(--gold); border-bottom: 1px solid var(--gold); opacity: .6;
 }
 .intro__copy p { color: var(--muted); }
+.facts { list-style: none; padding: 0; margin: 30px 0 34px; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.facts li { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.facts__n { font-family: var(--serif); font-size: 44px; line-height: 1; color: var(--gold-2); }
+.facts__t { color: var(--text); font-size: 16px; }
 
 /* ---------- SERVICIOS ---------- */
 .services { background: var(--bg-2); }
@@ -249,7 +262,7 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
 .card--feature { background: linear-gradient(160deg, rgba(209, 173, 92, .12), transparent 60%), var(--bg-2); }
 .card--feature::before {
   content: "Firma de la casa"; position: absolute; top: 28px; left: clamp(32px, 3.4vw, 48px);
-  transform: translateY(-50%); font-size: 10px; letter-spacing: .28em; text-transform: uppercase;
+  transform: translateY(-50%); font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
   color: var(--bg); background: var(--gold); padding: 3px 10px; border-radius: 2px;
 }
 .card--feature .card__icon { margin-top: 14px; }
@@ -364,9 +377,15 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
     var(--bg-2);
   border-top: 1px solid var(--line);
 }
-.quote__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 6vw, 90px); align-items: start; }
+.quote__grid {
+  display: grid; grid-template-columns: .9fr 1.1fr; column-gap: clamp(40px, 6vw, 90px); row-gap: 0;
+  grid-template-areas: "intro form" "contacts form"; grid-template-rows: auto 1fr; align-items: start;
+}
+.quote__intro { grid-area: intro; }
+.quote__contacts { grid-area: contacts; }
+.quote .form { grid-area: form; }
 .quote__intro p { color: var(--muted); }
-.contact-list { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 4px; }
+.contact-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 4px; }
 .contact-list a {
   display: flex; align-items: center; gap: 18px; padding: 16px 0;
   text-decoration: none; border-bottom: 1px solid var(--line); transition: color .3s;
@@ -378,7 +397,7 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
   border: 1px solid var(--line); fill: var(--gold);
 }
 .contact-list small {
-  display: block; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold);
+  display: block; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
 }
 
 .form {
@@ -389,7 +408,7 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
 .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .field { display: block; margin-bottom: 20px; }
 .field > span, .chips legend {
-  display: block; font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
+  display: block; font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
   color: var(--muted); margin-bottom: 8px; font-weight: 500;
 }
 .field input, .field select, .field textarea {
@@ -412,13 +431,20 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
 }
 .chips input:checked + span { background: rgba(209, 173, 92, .15); border-color: var(--gold); color: var(--gold-2); }
 .chips input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
-.form__note { font-size: 13px; color: var(--muted); text-align: center; margin: 16px 0 0; }
+.form__note { font-size: 14px; color: var(--muted); text-align: center; margin: 16px 0 0; }
 .hp { position: absolute; left: -9999px; }
 
 /* ---------- FOOTER ---------- */
 .footer { padding: 80px 0 120px; text-align: center; border-top: 1px solid var(--line); }
 .footer__logo { width: 140px; height: auto; margin: 0 auto 18px; }
 .footer__tag { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--gold-2); margin: 0 0 26px; }
+.footer__social { display: flex; justify-content: center; gap: 14px; margin: 0 0 28px; }
+.footer__social a {
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line);
+  display: grid; place-items: center; transition: border-color .3s, background .3s;
+}
+.footer__social a:hover { border-color: var(--gold); background: rgba(209, 173, 92, .08); }
+.footer__social svg { width: 20px; height: 20px; fill: var(--gold); }
 .footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 34px; margin-bottom: 30px; }
 .footer__links a { text-decoration: none; color: var(--muted); transition: color .3s; overflow-wrap: anywhere; }
 .footer__links a:hover { color: var(--gold-2); }
@@ -435,7 +461,7 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
 .review blockquote { margin: 0; font-family: var(--serif); font-size: 22px; line-height: 1.4; color: var(--text); flex: 1; }
 .review figcaption { display: flex; flex-direction: column; font-size: 14px; }
 .review figcaption strong { font-weight: 500; letter-spacing: .04em; }
-.review figcaption span { color: var(--gold); font-size: 11px; letter-spacing: .24em; text-transform: uppercase; margin-top: 2px; }
+.review figcaption span { color: var(--gold); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; margin-top: 2px; }
 .stars { color: var(--gold); letter-spacing: .3em; font-size: 14px; }
 .review--feature {
   text-align: center; align-items: center; max-width: 900px; margin: 0 auto 24px;
@@ -510,9 +536,25 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
   .hero__badge-v { font-size: 22px; }
   .hero__copy { text-align: center; }
   .hero__copy .eyebrow::before { display: none; }
+  .hero__copy .eyebrow { font-size: 12px; letter-spacing: .2em; }
   .hero__lead { margin-inline: auto; }
   .hero__cta { justify-content: center; margin-bottom: 36px; }
   .hero__pillars { justify-content: center; font-size: 19px; }
+  .hero__proof { padding: 10px 16px 10px 14px; gap: 10px; }
+  .hero__proof-t { font-size: 14px; }
+  .quote__grid { grid-template-areas: "intro" "form" "contacts"; }
+  .quote__intro p:last-child { margin-bottom: 26px; }
+  .quote__contacts { margin-top: 28px; }
+  .quote__contacts::before {
+    content: "O contáctanos directamente"; display: block; text-align: center;
+    font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+  }
+  html[lang="en"] .quote__contacts::before { content: "Or contact us directly"; }
+  .contact-list { grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0; }
+  .contact-list a { flex-direction: column; gap: 8px; padding: 6px 0; border: 0; text-align: center; }
+  .contact-list a > span { font-size: 0; line-height: 0; }
+  .contact-list small { font-size: 10px; letter-spacing: .08em; line-height: 1.2; }
+  .contact-list svg { width: 52px; height: 52px; padding: 14px; border-color: rgba(209, 173, 92, .35); }
   .hero__pillars li + li::before { margin: 0 12px; }
 
   .intro__img::after { right: -10px; bottom: -10px; }
@@ -524,8 +566,7 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
   .gallery__grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; gap: 10px; }
   .g--wide { grid-column: span 2; }
   .g figcaption { opacity: 1; transform: none; font-size: 17px; padding: 30px 14px 12px; }
-  /* Las dos últimas fotos lado a lado en celular, para no dejar huecos */
-  .gallery__grid .g:nth-last-child(-n+2) { grid-column: auto; grid-row: auto; }
+
 
   .wa-float { display: none; }
   .mobilebar {
@@ -542,7 +583,16 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
 }
 
 @media (max-width: 600px) {
-  .services__grid { grid-template-columns: 1fr; }
+  .services__grid { grid-template-columns: 1fr 1fr; }
+  .card { padding: 22px 16px 24px; }
+  .card__num { top: 14px; right: 14px; font-size: 16px; }
+  .card__icon { width: 34px; height: 34px; margin-bottom: 14px; }
+  .card h3 { font-size: 20px; margin-bottom: 8px; }
+  .card p { font-size: 14px; line-height: 1.55; }
+  .card--feature::before { left: 16px; top: 22px; font-size: 9px; padding: 3px 7px; letter-spacing: .18em; }
+  .card--feature .card__icon { margin-top: 22px; }
+  .facts li { grid-template-columns: 72px 1fr; gap: 12px; }
+  .facts__n { font-size: 36px; }
   .steps { grid-template-columns: 1fr; }
   .form__row { grid-template-columns: 1fr; gap: 0; }
   .btn { padding: 0 22px; }

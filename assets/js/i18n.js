@@ -12,7 +12,7 @@
     ".hero__title": "The art of <em>serving</em><br>with elegance.",
     ".hero__lead": "Catering and culinary experiences for family celebrations, corporate events and private gatherings, with every detail designed around your guests.",
     ".hero__cta .btn--gold": "Request a quote",
-    ".hero__pillars li": ["Quality", "Elegance", "Flavor"],
+    ".hero__proof-t": "<strong>100% recommended</strong> on Facebook",
     ".hero__badge-k": "Chef &amp; Founder",
     ".marquee__track span": [
       "Family events", "Corporate", "Private gatherings", "Charcuterie Mobile Bar", "Coffee station", "Welcome cocktail",
@@ -24,6 +24,11 @@
     ".intro__copy > p:not(.eyebrow)": [
       "<strong>La Patrona Food Service</strong> is a company dedicated to catering services and culinary experiences for every kind of occasion: family, corporate and private.",
       "Our commitment is to deliver <span class=\"gold\">quality, elegance and flavor</span>, taking care of every detail to make each occasion a special experience."
+    ],
+    ".facts__t": [
+      "of clients recommend her on Facebook",
+      "types of events: family, corporate and private",
+      "services to build your event your way"
     ],
     ".intro__copy .link-arrow": "View services <span aria-hidden=\"true\">→</span>",
 
@@ -52,9 +57,9 @@
     "#galeria .eyebrow": "Gallery",
     "#galeria .h2": "Every detail <em>matters</em>.",
     ".g figcaption": [
-      "Charcuterie table", "Grazing board & desserts", "Meatballs in sauce", "Mini cinnamon rolls",
-      "Chef Dayline Valle", "Cheese board", "Appetizer station", "Fresh fruit",
-      "Fruit & brie", "Brie with honey", "Gourmet mini croissants"
+      "Charcuterie table", "Grazing board & desserts", "Meatballs in sauce", "Appetizer station",
+      "Charcuterie board", "Cheese board", "Mini cinnamon rolls", "Fruit & brie",
+      "Brie with honey", "Gourmet mini croissants"
     ],
 
     "#chef .eyebrow": "The Chef",
@@ -115,7 +120,7 @@
     ".form button[type=submit]": "Send request",
     ".form__note": "We’ll get back to you as soon as possible. Your information is only used to contact you about your event.",
 
-    ".footer__tag": "Quality · Elegance · Flavor",
+    ".footer__tag": "Flavor and Faith in every dish",
     ".footer__copy": "© <span id=\"year\"></span> La Patrona Food Service · Chef Dayline Valle. All rights reserved.",
     ".mobilebar a": ["Call", "WhatsApp", "Quote"],
     ".wa-float span": "Let’s talk"
@@ -127,9 +132,8 @@
     ".nav__brand": { "aria-label": "La Patrona Food Service, home" },
     "#navToggle": { "aria-label": "Open menu" },
     "#menu": { "aria-label": "Main" },
-    ".hero__pillars": { "aria-label": "Our commitment" },
     ".hero__photo img": { alt: "Chef Dayline Valle in a red chef coat, smiling with her arms crossed" },
-    ".intro__img img": { alt: "Charcuterie board with grapes, a salami rose, fruit and cheeses" },
+    ".intro__img img": { alt: "Platter of grapes, strawberries and blueberries garnished with an orchid" },
     "#charcuterie img": { alt: "Round bread bowl filled with dip, garnished with an orchid next to the Charcuterie sign" },
     "#lightbox": { "aria-label": "Gallery" },
     ".lightbox__close": { "aria-label": "Close" },
@@ -140,11 +144,10 @@
         "Charcuterie table with salami roses, grapes, cheeses, pistachios and orchids",
         "Board of cheeses, fruit and cured meats next to dessert cups",
         "Meatballs in sauce served in a chafing dish with an orchid",
-        "Glazed mini cinnamon rolls garnished with an orchid",
-        "Chef Dayline Valle smiling in her red chef coat",
-        "Round board of fanned cheeses with a pepperoni rose",
         "Basket of croissants on a wooden crate next to cinnamon rolls",
-        "Platter of grapes, strawberries and blueberries garnished with an orchid",
+        "Charcuterie board with grapes, a salami rose, fruit and cheeses",
+        "Round board of fanned cheeses with a pepperoni rose",
+        "Glazed mini cinnamon rolls garnished with an orchid",
         "Platter of strawberries, blueberries, blackberries, grapes and orange next to brie",
         "Brie cheese fanned out with cherry tomatoes and honey",
         "Ham and cheese mini croissants topped with cherry tomatoes"

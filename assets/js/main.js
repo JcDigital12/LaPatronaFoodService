@@ -111,7 +111,7 @@ if (form) {
   const show = (i) => {
     idx = (i + figs.length) % figs.length;
     const src = figs[idx].querySelector("img");
-    img.src = src.currentSrc || src.src;
+    img.src = src.getAttribute("src"); // foto en tamaño completo
     img.alt = src.alt;
     cap.textContent = figs[idx].querySelector("figcaption").textContent;
   };
