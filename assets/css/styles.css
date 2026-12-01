@@ -631,3 +631,40 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
   .hero__copy .eyebrow { font-size: 11px; letter-spacing: .14em; }
   .hero__proof-t { font-size: 13px; }
 }
+
+/* ---------- Portada: foto más grande según la altura de la pantalla ---------- */
+@media (min-width: 881px) {
+  .hero__grid { grid-template-columns: 1.15fr .85fr; }
+  .hero__photo { width: max(300px, min(480px, calc((100svh - 230px) * .6675))); max-width: none; }
+}
+
+/* ---------- Menú en pantallas medianas (iPad horizontal, laptops pequeñas) ---------- */
+@media (min-width: 881px) and (max-width: 1180px) {
+  .nav__links { gap: 22px; }
+  .nav__links a:not(.btn) { font-size: 12px; letter-spacing: .12em; white-space: nowrap; }
+  .nav__links a[href="#charcuterie"] { display: none; }
+  .nav__brand img { height: 64px; }
+  .lang { margin-left: 16px; }
+}
+
+/* ---------- Tablets en vertical (iPad, iPad Pro): portada en una columna con foto grande ---------- */
+@media (min-width: 601px) and (max-width: 1100px) and (orientation: portrait) {
+  .hero { min-height: 0; padding: 120px 0 72px; }
+  .hero__grid { grid-template-columns: 1fr; gap: 48px; }
+  .hero__photo { order: -1; justify-self: center; width: min(560px, 60vw); max-width: none; }
+  .hero__photo img { aspect-ratio: 4 / 4.6; object-position: center 22%; }
+  .hero__photo::before { inset: -16px 16px 16px -16px; }
+  .hero__badge { left: -24px; bottom: 40px; }
+  .hero__copy { text-align: center; }
+  .hero__copy .eyebrow::before { display: none; }
+  .hero__lead { margin-inline: auto; }
+  .hero__cta { justify-content: center; }
+  .hero__title { font-size: clamp(56px, 8.4vw, 84px); }
+}
+
+/* ---------- Tablets en vertical: fotos de secciones más proporcionadas ---------- */
+@media (min-width: 601px) and (max-width: 880px) {
+  .intro__img img { aspect-ratio: 16 / 10; }
+  .chef__photo { justify-self: center; max-width: 460px; }
+  .feature__media { aspect-ratio: 16 / 10; }
+}
