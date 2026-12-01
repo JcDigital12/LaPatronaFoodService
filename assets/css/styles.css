@@ -339,7 +339,18 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
     radial-gradient(ellipse 50% 60% at 15% 50%, rgba(158, 13, 13, .22), transparent 70%),
     var(--bg-2);
 }
-.chef__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
+.chef__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(40px, 7vw, 110px); align-items: start; }
+.chef__photo { position: sticky; top: 110px; }
+.chef__creds { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.chef__creds li { border: 1px solid var(--line); border-radius: 2px; padding: 14px 18px; background: rgba(13, 11, 10, .35); display: flex; flex-direction: column; gap: 4px; }
+.chef__creds strong { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.2; color: var(--text); }
+.chef__creds span { font-size: 13px; letter-spacing: .04em; color: var(--gold); }
+.chef__story p { margin: 0 0 16px; }
+.chef__story strong { color: var(--gold-2); font-weight: 500; }
+.chef__close { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.4; color: var(--text) !important; margin-top: 24px !important; }
+.chef__verse { margin: 28px 0 0; padding: 22px 26px; border: 1px solid var(--line); border-radius: 2px; background: linear-gradient(160deg, rgba(209, 173, 92, .10), transparent 70%); }
+.chef__verse p { font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.45; color: var(--gold-2) !important; margin: 0 0 8px; }
+.chef__verse cite { font-style: normal; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .chef__photo { margin: 0; position: relative; }
 .chef__photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center 30%; border-radius: 2px; }
 .chef__photo::before {
@@ -560,7 +571,11 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
   .intro__img::after { right: -10px; bottom: -10px; }
   .feature { grid-template-columns: 1fr; min-height: 0; }
   .feature__media { aspect-ratio: 4/3; }
-  .chef__photo { max-width: 420px; }
+  .chef__photo { max-width: 420px; position: relative; top: auto; }
+  .chef__creds { grid-template-columns: 1fr; }
+  .chef__creds strong { font-size: 18px; }
+  .chef__close { font-size: 20px; }
+  .chef__verse p { font-size: 19px; }
   .chef__photo::before { inset: 12px -12px -12px 12px; }
 
   .gallery__grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; gap: 10px; }
@@ -591,7 +606,7 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
   .card p { font-size: 14px; line-height: 1.55; }
   .card--feature::before { left: 16px; top: 22px; font-size: 9px; padding: 3px 7px; letter-spacing: .18em; }
   .card--feature .card__icon { margin-top: 22px; }
-  .facts li { grid-template-columns: 72px 1fr; gap: 12px; }
+  .facts li { grid-template-columns: 84px 1fr; gap: 12px; }
   .facts__n { font-size: 36px; }
   .steps { grid-template-columns: 1fr; }
   .form__row { grid-template-columns: 1fr; gap: 0; }

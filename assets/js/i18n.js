@@ -7,7 +7,7 @@
 (function () {
   const EN_TEXT = {
     ".skip": "Skip to content",
-    "#menu a": ["Services", "Charcuterie Bar", "Gallery", "The Chef", "Reviews", "Get a quote"],
+    "#menu a": ["Services", "Charcuterie Bar", "Gallery", "My story", "Reviews", "Get a quote"],
 
     ".hero__title": "The art of <em>serving</em><br>with elegance.",
     ".hero__lead": "Catering and culinary experiences for family celebrations, corporate events and private gatherings, with every detail designed around your guests.",
@@ -27,7 +27,7 @@
     ],
     ".facts__t": [
       "of clients recommend her on Facebook",
-      "types of events: family, corporate and private",
+      "the year La Patrona Food Service was born",
       "services to build your event your way"
     ],
     ".intro__copy .link-arrow": "View services <span aria-hidden=\"true\">→</span>",
@@ -62,12 +62,23 @@
       "Brie with honey", "Gourmet mini croissants"
     ],
 
-    "#chef .eyebrow": "The Chef",
+    "#chef .eyebrow": "My story",
     ".chef__quote": "“Flavor and Faith in every dish.”",
-    ".chef__copy > p:not(.eyebrow):not(.chef__quote)": [
-      "Behind La Patrona is Chef Dayline Valle, who personally leads every service. Her signature is in what you see and what you taste: elegant presentations, well-crafted flavors and customer care that leaves every host feeling relaxed and in good hands.",
-      "From an intimate gathering to a corporate event, her approach is the same: listen to what you envision and turn it into a culinary experience worthy of your occasion."
+    ".chef__creds li": [
+      "<strong>Culinary Arts Specialist</strong><span>Escuela Hotelera de San Juan, Mayagüez · 2018</span>",
+      "<strong>Founder of La Patrona</strong><span>Since 2020</span>"
     ],
+    ".chef__story p": [
+      "My passion for cooking was born during a season of my life when circumstances pushed me to become independent. What began as a necessity turned into the discovery of a passion. I started cooking by watching videos, teaching myself and slowly discovering my culinary skills.",
+      "That desire to learn and grow led me to train professionally as a Culinary Arts Specialist at the Escuela Hotelera de San Juan, Mayagüez campus, where I completed my studies in 2018.",
+      "In 2020, La Patrona Food Service was born: a business that represents my story of effort, perseverance, growth and, above all, faith.",
+      "<strong>My CEO is God</strong>, because this vision was born in His heart before it became a reality in my hands. Inspired by the words of the prophet Habakkuk 2:2-3, I wrote the vision down and ran with it, as the Lord had commanded me, trusting that everything would be fulfilled in His perfect time.",
+      "Today I have the privilege of offering culinary experiences for family, corporate and private events, bringing flavor, quality, excellence and dedication to every table.",
+      "La Patrona Food Service is much more than a business; it is the testimony of a woman who found in the kitchen an opportunity to reinvent herself, grow and serve others, knowing that God can turn our most challenging seasons into opportunities full of purpose.",
+      "What once began out of necessity, I now live with passion, faith and purpose."
+    ],
+    ".chef__verse p": "“Though it tarry, wait for it; because it will surely come, it will not tarry.”",
+    ".chef__verse cite": "Habakkuk 2:3 (KJV)",
 
     "#testimonios .eyebrow": "Reviews",
     "#testimonios .h2": "What our <em>clients say</em>.",
