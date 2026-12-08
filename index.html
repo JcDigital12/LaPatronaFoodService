@@ -48,11 +48,24 @@
     "servesCuisine": ["Catering", "Charcuterie", "Entremeses"]
   }
   </script>
+  <script>
+    try {
+      if (!sessionStorage.getItem("lp-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("intro");
+        sessionStorage.setItem("lp-intro", "1");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
+<div class="intro-screen" aria-hidden="true"><img src="assets/img/logo-transparente.webp" alt="" width="681" height="700"></div>
 
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="progress" aria-hidden="true"><span></span></div>
+<div class="promo" id="promo" hidden>
+  <a href="#planifica" class="promo__link" data-track="promo_temporada"><span class="promo__text"></span></a>
+  <button class="promo__close" type="button" aria-label="Cerrar aviso">×</button>
+</div>
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
@@ -82,6 +95,10 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="inicio">
+  <video class="hero__bg" autoplay muted loop playsinline preload="auto" poster="assets/img/charcuterie-mesa-800.webp" aria-hidden="true" tabindex="-1">
+    <source src="assets/video/hero-loop.mp4" type="video/mp4">
+  </video>
+  <div class="hero__veil" aria-hidden="true"></div>
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="container hero__grid">
     <div class="hero__copy">
@@ -227,6 +244,37 @@
       <li>Combinable con estación de café y cóctel de bienvenida</li>
     </ul>
     <a href="#cotizar" class="btn btn--gold" data-track="charcuterie_cotizar">Reservar el Charcuterie Bar</a>
+  </div>
+</section>
+
+<!-- ============ EXPLORA LA MESA ============ -->
+<section class="section explore" id="explora">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow">Explora la mesa</p>
+      <h2 class="h2">Toca cada <em>detalle</em>.</h2>
+      <p class="section__sub">Cada mesa de La Patrona tiene su historia. Toca los puntos dorados.</p>
+    </header>
+    <div class="explore__stage reveal">
+      <div class="explore__pic">
+      <img src="assets/img/charcuterie-mesa.webp" srcset="assets/img/charcuterie-mesa-800.webp 800w, assets/img/charcuterie-mesa.webp 1600w" sizes="(max-width: 1200px) 100vw, 1104px" alt="Mesa de charcutería de La Patrona con rosas de salami, uvas, quesos, pistachos y orquídeas" loading="lazy" width="1600" height="1068">
+      <button class="hotspot" type="button" style="--x:48%;--y:63%" data-i="0"><span></span></button>
+      <button class="hotspot" type="button" style="--x:42%;--y:37%" data-i="1"><span></span></button>
+      <button class="hotspot" type="button" style="--x:37%;--y:48%" data-i="2"><span></span></button>
+      <button class="hotspot" type="button" style="--x:71%;--y:40%" data-i="3"><span></span></button>
+      <button class="hotspot" type="button" style="--x:85%;--y:25%" data-i="4"><span></span></button>
+      <button class="hotspot" type="button" style="--x:94%;--y:71%" data-i="5"><span></span></button>
+      </div>
+      <div class="explore__card" aria-live="polite">
+        <p class="explore__k"></p>
+        <h3 class="explore__t"></h3>
+        <p class="explore__d"></p>
+        <div class="explore__nav">
+          <button type="button" class="explore__prev" aria-label="Anterior">‹</button>
+          <button type="button" class="explore__next" aria-label="Siguiente">›</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 

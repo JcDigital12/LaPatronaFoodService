@@ -105,6 +105,9 @@
     ".reviews__more a": "See all reviews on Facebook <span aria-hidden=\"true\">→</span>",
 
     ".services__more a": "Plan your event in 30 seconds <span aria-hidden=\"true\">→</span>",
+    "#explora .eyebrow": "Explore the table",
+    "#explora .h2": "Tap every <em>detail</em>.",
+    "#explora .section__sub": "Every La Patrona table has a story. Tap the golden dots.",
     "#video .eyebrow": "On video",
     "#video .h2": "See it in <em>action</em>.",
     "#video .video-sec__copy > p:not(.eyebrow)": "This is what a La Patrona table feels like: every detail designed so your guests keep talking about it.",
@@ -175,6 +178,10 @@
     ".lightbox__next": { "aria-label": "Next" },
     ".feature__video": { "aria-label": "Round bread bowl filled with dip, garnished with an orchid next to the Charcuterie sign" },
     "#pInvitados": { "aria-label": "Number of guests" },
+    ".promo__close": { "aria-label": "Close notice" },
+    ".explore__prev": { "aria-label": "Previous" },
+    ".explore__next": { "aria-label": "Next" },
+    "#explora .explore__stage img": { alt: "La Patrona charcuterie table with salami roses, grapes, cheeses, pistachios and orchids" },
     ".g img": {
       alt: [
         "Charcuterie table with salami roses, grapes, cheeses, pistachios and orchids",

@@ -804,3 +804,112 @@ html[lang="en"] .card--feature::before { content: "House signature"; }
 }
 .btn--ghost { background: transparent; font-family: var(--sans); }
 .video-sec__play { white-space: nowrap; }
+
+/* ---------- 1. Portada con video de fondo ---------- */
+.hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .42; z-index: 0; }
+.hero__veil {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(13, 11, 10, .95) 0%, rgba(13, 11, 10, .78) 45%, rgba(13, 11, 10, .55) 100%),
+    linear-gradient(0deg, var(--bg) 0%, transparent 22%),
+    radial-gradient(ellipse 60% 70% at 78% 45%, rgba(158, 13, 13, .30), transparent 70%);
+}
+.hero__glow { z-index: 0; }
+.hero__grid { z-index: 1; }
+@media (max-width: 880px) {
+  .hero__bg { opacity: .3; }
+  .hero__veil { background: linear-gradient(180deg, rgba(13, 11, 10, .7) 0%, rgba(13, 11, 10, .88) 55%, var(--bg) 100%); }
+}
+
+/* ---------- 2. Explora la mesa ---------- */
+.explore { background: var(--bg); }
+.explore__stage { position: relative; border-radius: 4px; overflow: hidden; box-shadow: 0 40px 90px -40px rgba(0, 0, 0, .9); }
+.explore__stage img { width: 100%; height: auto; display: block; }
+.explore__stage::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(13, 11, 10, .55), transparent 40%);
+}
+.hotspot {
+  position: absolute; left: var(--x); top: var(--y); z-index: 2; transform: translate(-50%, -50%);
+  width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: transparent;
+  display: grid; place-items: center;
+}
+.hotspot span {
+  width: 18px; height: 18px; border-radius: 50%; background: var(--gold-2);
+  box-shadow: 0 0 0 4px rgba(13, 11, 10, .55), 0 0 0 5px rgba(240, 212, 143, .9);
+  transition: transform .3s var(--ease);
+}
+.hotspot::before {
+  content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 2px solid var(--gold-2);
+  animation: ping 2.2s var(--ease) infinite;
+}
+.hotspot:hover span, .hotspot.is-on span { transform: scale(1.25); background: #fff; }
+.hotspot.is-on::before { animation: none; opacity: 0; }
+.hotspot:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+@keyframes ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2); opacity: 0; } }
+.explore__card {
+  position: absolute; left: 24px; bottom: 24px; z-index: 3; width: min(380px, calc(100% - 48px));
+  padding: 22px 24px 18px; border-radius: 4px; background: rgba(13, 11, 10, .86);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(209, 173, 92, .4);
+}
+.explore__k { margin: 0 0 6px; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+.explore__t { margin: 0 0 8px; font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.1; color: var(--text); }
+.explore__d { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; min-height: 48px; }
+.explore__card.is-swap .explore__t, .explore__card.is-swap .explore__d { animation: pop .35s var(--ease); }
+.explore__nav { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+.explore__nav button {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: transparent;
+  color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; transition: border-color .3s, color .3s;
+}
+.explore__nav button:hover { border-color: var(--gold); color: var(--gold-2); }
+@media (max-width: 700px) {
+  .explore__stage { overflow: visible; box-shadow: none; }
+  .explore__stage img { border-radius: 4px; }
+  .explore__stage::after { display: none; }
+  .hotspot { width: 36px; height: 36px; }
+  .hotspot span { width: 14px; height: 14px; }
+  .explore__card { position: static; width: auto; margin-top: 14px; }
+  .explore__t { font-size: 26px; }
+}
+
+/* ---------- 3. Aviso de temporada ---------- */
+.promo {
+  position: fixed; inset: 0 0 auto 0; z-index: 55; height: 40px;
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 48px;
+  background: linear-gradient(90deg, #6b1414, #9e0d0d 50%, #6b1414); color: #fff;
+  border-bottom: 1px solid rgba(240, 212, 143, .4);
+}
+.promo[hidden] { display: none; }
+.promo__link { color: #fff; text-decoration: none; font-size: 14px; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.promo__link strong { color: var(--gold-2); font-weight: 500; }
+.promo__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.promo__close {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; border: 0; background: transparent; color: #fff; font-size: 22px; cursor: pointer; opacity: .8;
+}
+.promo__close:hover { opacity: 1; }
+html.has-promo .nav { top: 40px; }
+html.has-promo .progress { top: 40px; }
+html.has-promo .hero { padding-top: 170px; }
+@media (max-width: 880px) { html.has-promo .hero { padding-top: 140px; } .promo__link { font-size: 13px; } }
+
+/* ---------- 4. Entrada de lujo ---------- */
+.intro-screen { display: none; }
+html.intro .intro-screen {
+  display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; background: var(--bg);
+  transition: opacity .7s var(--ease), visibility .7s;
+}
+html.intro .intro-screen img {
+  width: min(220px, 50vw); height: auto;
+  animation: introLogo 1.1s var(--ease) both;
+  -webkit-mask-image: linear-gradient(100deg, #000 40%, rgba(0, 0, 0, .55) 50%, #000 60%);
+  -webkit-mask-size: 300% 100%; mask-image: linear-gradient(100deg, #000 40%, rgba(0, 0, 0, .55) 50%, #000 60%); mask-size: 300% 100%;
+}
+@keyframes introLogo {
+  0% { opacity: 0; transform: scale(.88); -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  45% { opacity: 1; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1); -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+html.intro.intro-done .intro-screen { opacity: 0; visibility: hidden; }
+.explore__pic { position: relative; }
+@media (max-width: 520px) { .promo__link strong { display: none; } }

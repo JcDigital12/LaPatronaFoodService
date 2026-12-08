@@ -346,3 +346,112 @@ const onLangChange = (fn) =>
   render();
   onLangChange(render);
 })();
+
+// ---- Entrada de lujo: se quita sola (máximo 2.5 s, por si algo tarda) ----
+(function intro() {
+  const html = document.documentElement;
+  if (!html.classList.contains("intro")) return;
+  const t0 = performance.now();
+  const done = () => setTimeout(() => html.classList.add("intro-done"), Math.max(0, 1150 - (performance.now() - t0)));
+  if (document.readyState === "complete") done(); else addEventListener("load", done, { once: true });
+  setTimeout(() => html.classList.add("intro-done"), 2500);
+})();
+
+// ---- Video de fondo de la portada ----
+(function heroVideo() {
+  const v = document.querySelector(".hero__bg");
+  if (!v) return;
+  if (reduceMotion) { v.removeAttribute("autoplay"); v.pause(); return; }
+  if (!("IntersectionObserver" in window)) return;
+  new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  })).observe(v);
+})();
+
+// ---- Aviso de temporada (cambia solo según el mes) ----
+(function promoBar() {
+  const bar = document.getElementById("promo");
+  if (!bar) return;
+  const m = new Date().getMonth() + 1; // 1 = enero
+  // [id, español, inglés] — para cambiar un mensaje, edita esta lista
+  const SEASONS = [
+    [[11, 12], "navidad", "🎄 Reserva temprano tu fiesta de Navidad<strong> · Arma tu evento →</strong>", "🎄 Book your holiday party early<strong> · Plan your event →</strong>"],
+    [[1], "anonuevo", "✨ Empieza el año celebrando<strong> · Reserva tu evento →</strong>", "✨ Start the year celebrating<strong> · Book your event →</strong>"],
+    [[2], "sanvalentin", "💝 San Valentín: sorprende con una mesa de charcutería<strong> · Cotiza →</strong>", "💝 Valentine's: surprise them with a charcuterie table<strong> · Get a quote →</strong>"],
+    [[3, 4], "primavera", "🌸 Temporada de celebraciones<strong> · Reserva tu fecha →</strong>", "🌸 Celebration season<strong> · Book your date →</strong>"],
+    [[5], "madres", "💐 Día de las Madres: celébrala con una mesa especial<strong> · Cotiza →</strong>", "💐 Mother's Day: celebrate her with a special table<strong> · Get a quote →</strong>"],
+    [[6], "graduaciones", "🎓 Graduaciones y Día de los Padres<strong> · Reserva tu fecha →</strong>", "🎓 Graduations and Father's Day<strong> · Book your date →</strong>"],
+    [[7, 8], "verano", "☀️ Verano de eventos<strong> · Reserva tu fecha →</strong>", "☀️ Summer of events<strong> · Book your date →</strong>"],
+    [[9, 10], "findeano", "🍂 Planifica desde ya tus fiestas de fin de año<strong> · Cotiza →</strong>", "🍂 Start planning your year-end parties<strong> · Get a quote →</strong>"],
+  ];
+  const season = SEASONS.find((s) => s[0].includes(m));
+  if (!season) return;
+  const key = "lp-promo-" + season[1] + "-" + new Date().getFullYear();
+  try { if (localStorage.getItem(key)) return; } catch (e) {}
+  const text = bar.querySelector(".promo__text");
+  const render = () => { text.innerHTML = lang() === "en" ? season[3] : season[2]; };
+  render();
+  onLangChange(render);
+  bar.hidden = false;
+  document.documentElement.classList.add("has-promo");
+  bar.querySelector(".promo__close").addEventListener("click", () => {
+    bar.hidden = true;
+    document.documentElement.classList.remove("has-promo");
+    try { localStorage.setItem(key, "1"); } catch (e) {}
+  });
+})();
+
+// ---- Explora la mesa (puntos dorados) ----
+(function explore() {
+  const root = document.getElementById("explora");
+  if (!root) return;
+  const DATA = {
+    es: [
+      ["Rosa de salami", "Salami doblado a mano, pétalo por pétalo, hasta formar una rosa. El detalle que todo el mundo fotografía."],
+      ["Uvas verdes", "Frescas y dulces, para darle color y frescura a cada bocado."],
+      ["Pistachos", "Un toque crujiente y salado que combina con los quesos y los embutidos."],
+      ["Rosa de pavo y queso", "Pavo y queso enrollados en forma de flor: elegante y fácil de servir."],
+      ["Tabla de quesos", "Quesos en abanico con una rosa de pepperoni al centro, para que la mesa se vea abundante."],
+      ["Rollos de canela", "Un dulce clásico, glaseado y en tamaño mini, para cerrar con sabor."],
+    ],
+    en: [
+      ["Salami rose", "Salami folded by hand, petal by petal, into a rose. The detail everyone takes a picture of."],
+      ["Green grapes", "Fresh and sweet, adding color and freshness to every bite."],
+      ["Pistachios", "A crunchy, salty touch that pairs with the cheeses and cured meats."],
+      ["Turkey & cheese rose", "Turkey and cheese rolled into a flower: elegant and easy to serve."],
+      ["Cheese board", "Fanned cheeses with a pepperoni rose in the center, so the table looks abundant."],
+      ["Cinnamon rolls", "A classic treat, glazed and mini-sized, to finish on a sweet note."],
+    ],
+  };
+  const spots = [...root.querySelectorAll(".hotspot")];
+  const card = root.querySelector(".explore__card");
+  const k = card.querySelector(".explore__k"), t = card.querySelector(".explore__t"), d = card.querySelector(".explore__d");
+  let cur = 0, touched = false, timer = null;
+
+  const show = (i, user) => {
+    cur = (i + spots.length) % spots.length;
+    const L = lang(), item = DATA[L][cur];
+    spots.forEach((s, j) => s.classList.toggle("is-on", j === cur));
+    k.textContent = (L === "en" ? "Detail " : "Detalle ") + (cur + 1) + (L === "en" ? " of " : " de ") + spots.length;
+    t.textContent = item[0];
+    d.textContent = item[1];
+    card.classList.remove("is-swap"); void card.offsetWidth; card.classList.add("is-swap");
+    if (user) { touched = true; clearInterval(timer); track("explora_detalle"); }
+  };
+  const labels = () => spots.forEach((s, j) => s.setAttribute("aria-label", DATA[lang()][j][0]));
+
+  spots.forEach((s, j) => s.addEventListener("click", () => show(j, true)));
+  root.querySelector(".explore__prev").addEventListener("click", () => show(cur - 1, true));
+  root.querySelector(".explore__next").addEventListener("click", () => show(cur + 1, true));
+  labels();
+  show(0);
+  onLangChange(() => { labels(); show(cur); });
+
+  // Recorre los detalles solo mientras se ve la sección y nadie ha tocado nada
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    new IntersectionObserver((es) => es.forEach((e) => {
+      clearInterval(timer);
+      if (e.isIntersecting && !touched) timer = setInterval(() => show(cur + 1), 3800);
+    }), { threshold: .5 }).observe(root.querySelector(".explore__stage"));
+  }
+})();
