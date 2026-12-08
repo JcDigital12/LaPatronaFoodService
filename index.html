@@ -52,6 +52,7 @@
 <body>
 
 <a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"><span></span></div>
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
@@ -146,9 +147,9 @@
         detalle para hacer de cada actividad una experiencia especial.
       </p>
       <ul class="facts">
-        <li><span class="facts__n">100%</span><span class="facts__t">de clientes la recomiendan en Facebook</span></li>
-        <li><span class="facts__n">2020</span><span class="facts__t">año en que nació La Patrona Food Service</span></li>
-        <li><span class="facts__n">6</span><span class="facts__t">servicios para armar tu evento a la medida</span></li>
+        <li><span class="facts__n" data-count="100" data-suffix="%">100%</span><span class="facts__t">de clientes la recomiendan en Facebook</span></li>
+        <li><span class="facts__n" data-count="2020" data-from="2000">2020</span><span class="facts__t">año en que nació La Patrona Food Service</span></li>
+        <li><span class="facts__n" data-count="6">6</span><span class="facts__t">servicios para armar tu evento a la medida</span></li>
       </ul>
       <a href="#servicios" class="link-arrow">Ver servicios <span aria-hidden="true">→</span></a>
     </div>
@@ -202,13 +203,16 @@
         <p>Bandejas y propuestas gastronómicas diseñadas según tu ocasión, tu gusto y la cantidad de invitados.</p>
       </article>
     </div>
+    <p class="services__more reveal"><a href="#planifica" class="link-arrow" data-track="servicios_planifica">Arma tu evento en 30 segundos <span aria-hidden="true">→</span></a></p>
   </div>
 </section>
 
 <!-- ============ CHARCUTERIE FEATURE ============ -->
 <section class="feature" id="charcuterie">
   <div class="feature__media reveal">
-    <img src="assets/img/pan-charcuterie.webp" sizes="(max-width: 880px) 100vw, 50vw" srcset="assets/img/pan-charcuterie-800.webp 800w, assets/img/pan-charcuterie.webp 1068w" alt="Pan redondo relleno de dip decorado con orquídea junto al letrero de Charcuterie" loading="lazy" width="1068" height="1600">
+    <video class="feature__video" autoplay muted loop playsinline preload="metadata" poster="assets/img/pan-charcuterie-800.webp" aria-label="Pan redondo relleno de dip decorado con orquídea junto al letrero de Charcuterie" width="720" height="1088">
+      <source src="assets/video/charcuterie-loop.mp4" type="video/mp4">
+    </video>
   </div>
   <div class="feature__copy reveal">
     <p class="eyebrow">Servicio insignia</p>
@@ -223,6 +227,27 @@
       <li>Combinable con estación de café y cóctel de bienvenida</li>
     </ul>
     <a href="#cotizar" class="btn btn--gold" data-track="charcuterie_cotizar">Reservar el Charcuterie Bar</a>
+  </div>
+</section>
+
+<!-- ============ VIDEO ============ -->
+<section class="section video-sec" id="video">
+  <div class="container video-sec__grid">
+    <div class="video-sec__phone reveal">
+      <video class="video-sec__video" playsinline preload="none" poster="assets/video/promo-es-poster.jpg" data-src-es="assets/video/promo-es.mp4" data-src-en="assets/video/promo-en.mp4" data-poster-es="assets/video/promo-es-poster.jpg" data-poster-en="assets/video/promo-en-poster.jpg" width="720" height="1280"></video>
+      <button class="video-sec__play" type="button" data-track="video_play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Ver con sonido</span></button>
+    </div>
+    <div class="video-sec__copy reveal">
+      <p class="eyebrow">En video</p>
+      <h2 class="h2">Míralo en <em>acción</em>.</h2>
+      <p>Así se vive una mesa de La Patrona: cada detalle pensado para que tus invitados se queden hablando de ella.</p>
+      <ul class="checks">
+        <li>Montajes reales de nuestros eventos</li>
+        <li>Charcuterie, entremeses, frutas y más</li>
+        <li>Más videos en nuestro Instagram</li>
+      </ul>
+      <a href="https://www.instagram.com/lapatronafoodservice/" target="_blank" rel="noopener" class="link-arrow" data-track="video_instagram">Ver más en Instagram <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
 
@@ -369,6 +394,57 @@
       <li class="reveal"><span>3</span><h3>Confirmamos detalles</h3><p>Ajustamos todo contigo para que no quede nada al azar.</p></li>
       <li class="reveal"><span>4</span><h3>Disfruta tu evento</h3><p>Nosotros nos encargamos. Tú solo recibe a tus invitados.</p></li>
     </ol>
+  </div>
+</section>
+
+<!-- ============ ARMA TU EVENTO ============ -->
+<section class="section planner" id="planifica">
+  <div class="container">
+    <header class="section__head reveal">
+      <p class="eyebrow">Arma tu evento</p>
+      <h2 class="h2">Diséñalo en <em>30 segundos</em>.</h2>
+      <p class="section__sub">Escoge lo que imaginas y te preparamos una propuesta a la medida.</p>
+    </header>
+    <div class="planner__grid">
+      <div class="planner__steps reveal">
+        <div class="pstep">
+          <p class="pstep__label"><span>1</span> ¿Qué celebras?</p>
+          <div class="pchips" data-group="tipo">
+            <button type="button" data-value="Boda">Boda</button>
+            <button type="button" data-value="Cumpleaños">Cumpleaños</button>
+            <button type="button" data-value="Corporativo">Corporativo</button>
+            <button type="button" data-value="Familiar">Familiar</button>
+            <button type="button" data-value="Privado">Privado</button>
+            <button type="button" data-value="Otro">Otro</button>
+          </div>
+        </div>
+        <div class="pstep">
+          <p class="pstep__label"><span>2</span> ¿Cuántos invitados?</p>
+          <div class="prange">
+            <input type="range" id="pInvitados" min="10" max="300" step="5" value="50" aria-label="Cantidad de invitados">
+            <output id="pInvitadosOut" for="pInvitados">50</output>
+          </div>
+        </div>
+        <div class="pstep">
+          <p class="pstep__label"><span>3</span> ¿Qué te gustaría incluir?</p>
+          <div class="pchips" data-group="servicios" data-multi>
+            <button type="button" data-value="Catering">Catering</button>
+            <button type="button" data-value="Charcuterie Mobile Bar">Charcuterie Bar</button>
+            <button type="button" data-value="Estación de café">Estación de café</button>
+            <button type="button" data-value="Estación de entremeses">Entremeses</button>
+            <button type="button" data-value="Cóctel de bienvenida">Cóctel de bienvenida</button>
+            <button type="button" data-value="Bandejas personalizadas">Bandejas</button>
+          </div>
+        </div>
+      </div>
+      <aside class="planner__card reveal" aria-live="polite">
+        <p class="planner__title">Tu evento</p>
+        <div class="planner__summary" id="pSummary"></div>
+        <div class="planner__meter" aria-hidden="true"><span id="pMeter"></span></div>
+        <a class="btn btn--gold btn--block planner__wa" id="pWhats" href="https://wa.me/17879226021" target="_blank" rel="noopener" data-track="planner_whatsapp"><span>Enviar por WhatsApp</span></a>
+        <button class="btn btn--ghost btn--block planner__fill" id="pFill" type="button" data-track="planner_formulario">Completar mi cotización</button>
+      </aside>
+    </div>
   </div>
 </section>
 

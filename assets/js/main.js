@@ -160,3 +160,189 @@ if (form) {
     x0 = null;
   });
 })();
+
+/* =========================================================
+   INTERACTIVO
+   ========================================================= */
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const lang = () => (document.documentElement.lang === "en" ? "en" : "es");
+const onLangChange = (fn) =>
+  new MutationObserver(fn).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+// ---- Barra de progreso dorada ----
+(function progressBar() {
+  const bar = document.querySelector(".progress span");
+  if (!bar) return;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  update();
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+})();
+
+// ---- Números que cuentan ----
+(function counters() {
+  const els = document.querySelectorAll("[data-count]");
+  if (!els.length || reduceMotion || !("IntersectionObserver" in window)) return;
+  const run = (el) => {
+    const to = +el.dataset.count, from = +(el.dataset.from || 0), suf = el.dataset.suffix || "";
+    const t0 = performance.now(), dur = 1600;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * e) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
+  }), { threshold: .6 });
+  els.forEach((el) => { el.textContent = (el.dataset.from || 0) + (el.dataset.suffix || ""); io.observe(el); });
+})();
+
+// ---- Video del Charcuterie: solo se reproduce cuando se ve ----
+(function featureVideo() {
+  const v = document.querySelector(".feature__video");
+  if (!v) return;
+  if (reduceMotion) { v.removeAttribute("autoplay"); v.pause(); return; }
+  if (!("IntersectionObserver" in window)) return;
+  new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), { threshold: .2 }).observe(v);
+})();
+
+// ---- Video promocional con sonido (cambia según el idioma) ----
+(function promoVideo() {
+  const v = document.querySelector(".video-sec__video");
+  const wrap = document.querySelector(".video-sec__phone");
+  const btn = document.querySelector(".video-sec__play");
+  if (!v || !btn) return;
+  const setLang = () => {
+    const l = lang();
+    v.pause();
+    v.removeAttribute("src");
+    v.poster = v.dataset["poster" + (l === "en" ? "En" : "Es")];
+    v.load();
+    wrap.classList.remove("is-playing");
+    v.removeAttribute("controls");
+  };
+  btn.addEventListener("click", () => {
+    if (!v.getAttribute("src")) v.src = v.dataset["src" + (lang() === "en" ? "En" : "Es")];
+    v.muted = false;
+    v.controls = true;
+    v.play().then(() => wrap.classList.add("is-playing")).catch(() => {});
+  });
+  v.addEventListener("ended", () => wrap.classList.remove("is-playing"));
+  setLang();
+  onLangChange(setLang);
+})();
+
+// ---- Foto de portada con relieve al mover el mouse ----
+(function heroTilt() {
+  const ph = document.querySelector(".hero__photo");
+  if (!ph || reduceMotion || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const hero = document.querySelector(".hero");
+  hero.addEventListener("mousemove", (e) => {
+    const r = hero.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    ph.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
+  });
+  hero.addEventListener("mouseleave", () => { ph.style.transform = ""; });
+})();
+
+// ---- Arma tu evento ----
+(function planner() {
+  const root = document.getElementById("planifica");
+  if (!root) return;
+  const range = root.querySelector("#pInvitados"), out = root.querySelector("#pInvitadosOut");
+  const sum = root.querySelector("#pSummary"), meter = root.querySelector("#pMeter");
+  const wa = root.querySelector("#pWhats"), fill = root.querySelector("#pFill");
+  const state = { tipo: null, servicios: new Set(), invitados: +range.value };
+
+  const T = {
+    es: {
+      tipos: { Boda: "Boda", "Cumpleaños": "Cumpleaños", Corporativo: "Evento corporativo", Familiar: "Actividad familiar", Privado: "Evento privado", Otro: "Tu evento" },
+      servicios: { Catering: "Catering", "Charcuterie Mobile Bar": "Charcuterie Bar", "Estación de café": "Estación de café", "Estación de entremeses": "Entremeses", "Cóctel de bienvenida": "Cóctel de bienvenida", "Bandejas personalizadas": "Bandejas" },
+      empty: "Escoge qué celebras para empezar ✨",
+      guests: (n) => `para ${n}${n >= 300 ? "+" : ""} invitados`,
+      noServ: "Aún no has escogido servicios",
+      msg: (t, n, s) => `¡Hola! Quiero cotizar un evento con La Patrona Food Service.\n\n• Evento: ${t}\n• Invitados: ${n}\n• Servicios: ${s}\n\n¿Me pueden enviar una propuesta?`,
+      none: "Por definir",
+      note: (t, n, s) => `Armé mi evento en la página: ${t}, ${n} invitados. Servicios: ${s}.`,
+    },
+    en: {
+      tipos: { Boda: "Wedding", "Cumpleaños": "Birthday", Corporativo: "Corporate event", Familiar: "Family gathering", Privado: "Private event", Otro: "Your event" },
+      servicios: { Catering: "Catering", "Charcuterie Mobile Bar": "Charcuterie Bar", "Estación de café": "Coffee station", "Estación de entremeses": "Appetizers", "Cóctel de bienvenida": "Welcome cocktail", "Bandejas personalizadas": "Platters" },
+      empty: "Pick what you're celebrating to start ✨",
+      guests: (n) => `for ${n}${n >= 300 ? "+" : ""} guests`,
+      noServ: "No services picked yet",
+      msg: (t, n, s) => `Hi! I'd like a quote for an event with La Patrona Food Service.\n\n• Event: ${t}\n• Guests: ${n}\n• Services: ${s}\n\nCould you send me a proposal?`,
+      none: "To be decided",
+      note: (t, n, s) => `I planned my event on the website: ${t}, ${n} guests. Services: ${s}.`,
+    },
+  };
+
+  const render = () => {
+    const t = T[lang()];
+    const n = state.invitados;
+    out.textContent = n >= 300 ? "300+" : n;
+    range.style.setProperty("--fill", ((n - range.min) / (range.max - range.min)) * 100 + "%");
+    const serv = [...state.servicios];
+    if (!state.tipo && !serv.length) {
+      sum.innerHTML = `<p class="psum__empty">${t.empty}</p>`;
+    } else {
+      const tipo = state.tipo ? t.tipos[state.tipo] : t.tipos.Otro;
+      sum.innerHTML =
+        `<p class="psum__type"><em>${tipo}</em></p><p class="psum__guests">${t.guests(n)}</p>` +
+        (serv.length ? `<ul class="psum__list">${serv.map((s) => `<li>${t.servicios[s]}</li>`).join("")}</ul>`
+                     : `<p class="psum__guests">${t.noServ}</p>`);
+    }
+    const done = (state.tipo ? 1 : 0) + 1 + (serv.length ? 1 : 0);
+    meter.style.width = (done / 3) * 100 + "%";
+    const tipoTxt = state.tipo ? t.tipos[state.tipo] : t.none;
+    const servTxt = serv.length ? serv.map((s) => t.servicios[s]).join(", ") : t.none;
+    wa.href = "https://wa.me/17879226021?text=" + encodeURIComponent(t.msg(tipoTxt, out.textContent, servTxt));
+  };
+
+  root.querySelectorAll(".pchips").forEach((group) => {
+    const multi = group.hasAttribute("data-multi");
+    group.querySelectorAll("button").forEach((b) => {
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        const v = b.dataset.value;
+        if (multi) {
+          const on = b.getAttribute("aria-pressed") !== "true";
+          b.setAttribute("aria-pressed", on);
+          on ? state.servicios.add(v) : state.servicios.delete(v);
+        } else {
+          group.querySelectorAll("button").forEach((o) => o.setAttribute("aria-pressed", o === b));
+          state.tipo = v;
+        }
+        render();
+      });
+    });
+  });
+  range.addEventListener("input", () => { state.invitados = +range.value; render(); });
+
+  // Pasa lo escogido al formulario de cotización
+  fill.addEventListener("click", () => {
+    const f = document.querySelector('form[name="cotizacion"]');
+    if (!f) return;
+    if (state.tipo) f.querySelector('select[name="Tipo de evento"]').value = state.tipo;
+    f.querySelector('input[name="Invitados"]').value = state.invitados;
+    f.querySelectorAll("[data-servicio]").forEach((c) => { c.checked = state.servicios.has(c.value); });
+    const t = T[lang()], serv = [...state.servicios];
+    const msg = f.querySelector('textarea[name="Mensaje"]');
+    if (!msg.value.trim()) {
+      msg.value = t.note(state.tipo ? t.tipos[state.tipo] : t.none, out.textContent,
+        serv.length ? serv.map((s) => t.servicios[s]).join(", ") : t.none);
+    }
+    document.getElementById("cotizar").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    setTimeout(() => f.querySelector('input[name="Nombre"]').focus({ preventScroll: true }), 700);
+  });
+
+  render();
+  onLangChange(render);
+})();

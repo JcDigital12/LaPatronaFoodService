@@ -50,7 +50,10 @@
     ".checks li": [
       "Setup and presentation crafted down to the last detail",
       "Ideal for weddings, grand openings and corporate events",
-      "Pairs perfectly with our coffee station and welcome cocktail"
+      "Pairs perfectly with our coffee station and welcome cocktail",
+      "Real setups from our events",
+      "Charcuterie, appetizers, fruit and more",
+      "More videos on our Instagram"
     ],
     "#charcuterie .btn": "Book the Charcuterie Bar",
 
@@ -101,6 +104,26 @@
     ],
     ".reviews__more a": "See all reviews on Facebook <span aria-hidden=\"true\">→</span>",
 
+    ".services__more a": "Plan your event in 30 seconds <span aria-hidden=\"true\">→</span>",
+    "#video .eyebrow": "On video",
+    "#video .h2": "See it in <em>action</em>.",
+    "#video .video-sec__copy > p:not(.eyebrow)": "This is what a La Patrona table feels like: every detail designed so your guests keep talking about it.",
+    "#video .link-arrow": "See more on Instagram <span aria-hidden=\"true\">→</span>",
+    ".video-sec__play span": "Play with sound",
+    "#planifica .eyebrow": "Plan your event",
+    "#planifica .h2": "Design it in <em>30 seconds</em>.",
+    "#planifica .section__sub": "Pick what you have in mind and we’ll prepare a custom proposal.",
+    ".pstep__label": [
+      "<span>1</span> What are you celebrating?",
+      "<span>2</span> How many guests?",
+      "<span>3</span> What would you like to include?"
+    ],
+    '.pchips[data-group="tipo"] button': ["Wedding", "Birthday", "Corporate", "Family", "Private", "Other"],
+    '.pchips[data-group="servicios"] button': ["Catering", "Charcuterie Bar", "Coffee station", "Appetizers", "Welcome cocktail", "Platters"],
+    ".planner__title": "Your event",
+    ".planner__wa span": "Send via WhatsApp",
+    ".planner__fill": "Fill out my quote",
+
     ".process .eyebrow": "How we work",
     ".process .h2": "Simple, from start <em>to finish</em>.",
     ".steps h3": ["Tell us about your event", "Receive your proposal", "We confirm the details", "Enjoy your event"],
@@ -150,6 +173,8 @@
     ".lightbox__close": { "aria-label": "Close" },
     ".lightbox__prev": { "aria-label": "Previous" },
     ".lightbox__next": { "aria-label": "Next" },
+    ".feature__video": { "aria-label": "Round bread bowl filled with dip, garnished with an orchid next to the Charcuterie sign" },
+    "#pInvitados": { "aria-label": "Number of guests" },
     ".g img": {
       alt: [
         "Charcuterie table with salami roses, grapes, cheeses, pistachios and orchids",
