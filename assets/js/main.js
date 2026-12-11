@@ -407,20 +407,20 @@ const onLangChange = (fn) =>
   if (!root) return;
   const DATA = {
     es: [
-      ["Rosa de salami", "Salami doblado a mano, pétalo por pétalo, hasta formar una rosa. El detalle que todo el mundo fotografía."],
-      ["Uvas verdes", "Frescas y dulces, para darle color y frescura a cada bocado."],
+      ["Rosa de salami", "Salami doblado a mano, pétalo por pétalo, hasta formar una rosa."],
+      ["Uvas verdes", "Frescas y dulces, le dan color a la mesa."],
       ["Pistachos", "Un toque crujiente y salado que combina con los quesos y los embutidos."],
       ["Rosa de pavo y queso", "Pavo y queso enrollados en forma de flor: elegante y fácil de servir."],
       ["Tabla de quesos", "Quesos en abanico con una rosa de pepperoni al centro, para que la mesa se vea abundante."],
-      ["Rollos de canela", "Un dulce clásico, glaseado y en tamaño mini, para cerrar con sabor."],
+      ["Rollos de canela", "Glaseados y en tamaño mini, para el que quiera algo dulce."],
     ],
     en: [
-      ["Salami rose", "Salami folded by hand, petal by petal, into a rose. The detail everyone takes a picture of."],
-      ["Green grapes", "Fresh and sweet, adding color and freshness to every bite."],
+      ["Salami rose", "Salami folded by hand, petal by petal, into a rose."],
+      ["Green grapes", "Fresh and sweet, they add color to the table."],
       ["Pistachios", "A crunchy, salty touch that pairs with the cheeses and cured meats."],
       ["Turkey & cheese rose", "Turkey and cheese rolled into a flower: elegant and easy to serve."],
       ["Cheese board", "Fanned cheeses with a pepperoni rose in the center, so the table looks abundant."],
-      ["Cinnamon rolls", "A classic treat, glazed and mini-sized, to finish on a sweet note."],
+      ["Cinnamon rolls", "Glazed and mini-sized, for anyone who wants something sweet."],
     ],
   };
   const spots = [...root.querySelectorAll(".hotspot")];

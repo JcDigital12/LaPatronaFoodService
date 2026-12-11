@@ -34,31 +34,27 @@
 
     "#servicios .eyebrow": "Services",
     "#servicios .h2": "Everything your event <em>needs</em>.",
-    "#servicios .section__sub": "Proposals tailored to your occasion, your guests and your budget.",
+    "#servicios .section__sub": "We put together your proposal based on your event and your budget.",
     ".card h3": ["Event catering", "Coffee station", "Charcuterie Mobile Bar", "Appetizer station", "Welcome cocktail", "Custom platters"],
     ".card p": [
       "Full-service catering for every kind of event: birthdays, weddings, baptisms, business meetings and more.",
-      "A stylish coffee station so your guests can enjoy a great cup of coffee throughout the event.",
-      "Our signature: cheeses, fruits, cured meats and accompaniments presented on a bar that becomes the centerpiece of your event.",
-      "A variety of beautifully presented bites, perfect for sharing while your guests mingle.",
-      "Welcome your guests with an unforgettable first impression from the moment they arrive.",
-      "Platters and culinary proposals designed around your occasion, your taste and your guest count."
+      "Coffee served from its own station for the whole event.",
+      "Our signature service: a bar of cheeses, fruit, cured meats and accompaniments set up at your event.",
+      "Assorted bites for your guests to snack on while they talk.",
+      "A drink to greet your guests as soon as they arrive.",
+      "Platters put together for the occasion and your guest count."
     ],
 
     "#charcuterie .eyebrow": "Signature service",
-    "#charcuterie .feature__copy > p:not(.eyebrow)": "A table that steals the show: fine cheeses, fresh fruit, honey and a presentation crafted down to the last detail, with wood, flowers and greenery. We bring the complete experience to your event.",
+    "#charcuterie .feature__copy > p:not(.eyebrow)": "Fine cheeses, fresh fruit and honey, served on wood with flowers and greenery. We bring it and set it up at your event venue.",
     ".checks li": [
-      "Setup and presentation crafted down to the last detail",
       "Ideal for weddings, grand openings and corporate events",
-      "Pairs perfectly with our coffee station and welcome cocktail",
-      "Real setups from our events",
-      "Charcuterie, appetizers, fruit and more",
-      "More videos on our Instagram"
+      "Can be combined with the coffee station and the welcome cocktail"
     ],
     "#charcuterie .btn": "Book the Charcuterie Bar",
 
     "#galeria .eyebrow": "Gallery",
-    "#galeria .h2": "Every detail <em>matters</em>.",
+    "#galeria .h2": "Our <em>tables</em>.",
     ".g figcaption": [
       "Charcuterie table", "Grazing board & desserts", "Meatballs in sauce", "Appetizer station",
       "Charcuterie board", "Cheese board", "Mini cinnamon rolls", "Fruit & brie",
@@ -107,10 +103,10 @@
     ".services__more a": "Plan your event in 30 seconds <span aria-hidden=\"true\">→</span>",
     "#explora .eyebrow": "Explore the table",
     "#explora .h2": "Tap every <em>detail</em>.",
-    "#explora .section__sub": "Every La Patrona table has a story. Tap the golden dots.",
+    "#explora .section__sub": "Tap the golden dots to see what goes into each part of the table.",
     "#video .eyebrow": "On video",
     "#video .h2": "See it in <em>action</em>.",
-    "#video .video-sec__copy > p:not(.eyebrow)": "This is what a La Patrona table feels like: every detail designed so your guests keep talking about it.",
+    "#video .video-sec__copy > p:not(.eyebrow)": "A half-minute tour of our charcuterie, appetizer and fruit tables, made from photos of our events.",
     "#video .link-arrow": "See more on Instagram <span aria-hidden=\"true\">→</span>",
     ".video-sec__play span": "Play with sound",
     "#planifica .eyebrow": "Plan your event",
