@@ -19,7 +19,7 @@
 }
 
 /* Las secciones claras */
-.intro, .services, .explore, .gallery, .chef, .reviews, .process, .planner, .quote {
+section.intro, .services, .explore, .gallery, .chef, .reviews, .process, .planner, .quote {
   --bg: var(--parchment);
   --bg-2: var(--parchment);
   --surface: var(--linen);
@@ -33,7 +33,7 @@
   color: var(--onyx);
   border-top: 1px solid var(--stone);
 }
-.intro ::selection, .services ::selection, .quote ::selection { background: var(--onyx); color: var(--parchment); }
+section.intro ::selection, .services ::selection, .quote ::selection { background: var(--onyx); color: var(--parchment); }
 
 /* Oscuras: tono tostado cálido en vez de negro */
 :root { --bg: #1d1b18; --bg-2: #23201c; }
@@ -81,11 +81,11 @@
 }
 .btn--gold:hover { background: #e6dccd; }
 .btn--gold::after { display: none; }
-.intro .btn--gold, .services .btn--gold, .explore .btn--gold, .gallery .btn--gold, .chef .btn--gold,
+section.intro .btn--gold, .services .btn--gold, .explore .btn--gold, .gallery .btn--gold, .chef .btn--gold,
 .reviews .btn--gold, .process .btn--gold, .planner .btn--gold, .quote .btn--gold {
   background: var(--onyx); color: var(--parchment);
 }
-.intro .btn--gold:hover, .planner .btn--gold:hover, .quote .btn--gold:hover { background: #000; }
+section.intro .btn--gold:hover, .planner .btn--gold:hover, .quote .btn--gold:hover { background: #000; }
 .btn--ghost { border-color: currentColor; }
 .lang button[aria-pressed="true"] { background: var(--parchment); color: var(--onyx); }
 
@@ -175,7 +175,7 @@
 .hotspot span { background: var(--saffron); }
 
 /* Texto de lectura un poco más firme sobre el beige */
-.intro p, .services p, .explore p, .chef p, .reviews p, .process p, .planner p, .quote p, .section__sub { font-weight: 400; }
+section.intro p, .services p, .explore p, .chef p, .reviews p, .process p, .planner p, .quote p, .section__sub { font-weight: 400; }
 
 /* Celular: las tarjetas de servicios no se salen */
 .services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -191,3 +191,5 @@
   .mobilebar .is-gold { background: var(--parchment) !important; color: var(--onyx) !important; }
 }
 @media (max-width: 880px) { .nav__toggle span { height: 1.5px; background: #f0e6d6; } }
+/* Sin las líneas horizontales detrás del texto de la portada */
+.hero__glow { display: none; }
