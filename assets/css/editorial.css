@@ -1,0 +1,193 @@
+/* =========================================================
+   Estilo editorial (prueba)
+   Lienzo pergamino, títulos finos en mayúscula, esquinas rectas,
+   líneas finas en vez de sombras. Las secciones oscuras con foto
+   (portada, charcuterie, video, pie) se quedan oscuras.
+   ========================================================= */
+:root {
+  --parchment: #d8cbb8;
+  --linen: #cdbfaa;
+  --stone: #b6ab9c;
+  --walnut: #8a8174;
+  --espresso: #5a544c;
+  --onyx: #2c2c2c;
+  --roast: #292622;
+  --saffron: #d49653;
+  --saffron-ink: #9a5a1c;          /* el azafrán oscurecido para texto sobre beige */
+  --radius: 3px;
+  --ease: cubic-bezier(.25, .46, .45, .94);
+}
+
+/* Las secciones claras */
+.intro, .services, .explore, .gallery, .chef, .reviews, .process, .planner, .quote {
+  --bg: var(--parchment);
+  --bg-2: var(--parchment);
+  --surface: var(--linen);
+  --text: var(--onyx);
+  --muted: var(--espresso);
+  --line: var(--stone);
+  --gold: var(--saffron-ink);
+  --gold-2: var(--saffron-ink);
+  --gold-3: var(--walnut);
+  background: var(--parchment) !important;
+  color: var(--onyx);
+  border-top: 1px solid var(--stone);
+}
+.intro ::selection, .services ::selection, .quote ::selection { background: var(--onyx); color: var(--parchment); }
+
+/* Oscuras: tono tostado cálido en vez de negro */
+:root { --bg: #1d1b18; --bg-2: #23201c; }
+.hero, .feature__copy, .video-sec, .footer, .marquee { background-color: var(--roast); }
+.nav.is-scrolled { background: rgba(41, 38, 34, .94); }
+
+/* ---------- Tipografía editorial ---------- */
+.h2, .hero__title {
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: -.035em;
+  line-height: .9;
+}
+.h2 { font-size: clamp(40px, 6.2vw, 92px); margin-bottom: 28px; }
+.hero__title { font-size: clamp(46px, 7vw, 112px); line-height: .86; }
+.h2 em, .hero__title em { font-style: italic; text-transform: none; letter-spacing: -.02em; }
+.hero__title em { color: var(--saffron); }
+.eyebrow { letter-spacing: .22em; font-size: 12px; }
+.eyebrow::before, .section__head .eyebrow::after { width: 22px; }
+
+/* Encabezados alineados a la izquierda, como una revista */
+.section__head { text-align: left; max-width: 1200px; margin-left: 0; display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 60px; align-items: end; }
+.section__head .eyebrow { grid-column: 1 / -1; }
+.section__head .eyebrow::after { display: none; }
+.section__head .h2 { margin: 0; }
+.section__head .section__sub { max-width: 440px; padding-bottom: 8px; }
+@media (max-width: 880px) {
+  .section__head { grid-template-columns: 1fr; }
+  .section__head .h2 { margin-bottom: 18px; }
+}
+
+.card h3, .steps h3, .pstep__label, .psum__type { font-weight: 400; }
+.card h3 { text-transform: uppercase; letter-spacing: -.02em; font-size: 26px; line-height: 1; }
+
+/* ---------- Geometría: recto y plano ---------- */
+.card, .g, .g img, .intro__img img, .chef__photo img, .hero__photo img, .form, .planner__card,
+.explore__stage, .chef__creds li, .chef__verse, .lightbox__fig img, .feature__media img { border-radius: 0 !important; }
+.form, .planner__card, .explore__stage, .hero__photo img { box-shadow: none !important; }
+.intro__img::after, .chef__photo::before, .hero__photo::before { display: none; }
+
+/* ---------- Botones ---------- */
+.btn { border-radius: 3px; letter-spacing: .14em; }
+.btn--gold, .btn--gold:hover {
+  background: var(--parchment); color: var(--onyx); box-shadow: none; transform: none;
+}
+.btn--gold:hover { background: #e6dccd; }
+.btn--gold::after { display: none; }
+.intro .btn--gold, .services .btn--gold, .explore .btn--gold, .gallery .btn--gold, .chef .btn--gold,
+.reviews .btn--gold, .process .btn--gold, .planner .btn--gold, .quote .btn--gold {
+  background: var(--onyx); color: var(--parchment);
+}
+.intro .btn--gold:hover, .planner .btn--gold:hover, .quote .btn--gold:hover { background: #000; }
+.btn--ghost { border-color: currentColor; }
+.lang button[aria-pressed="true"] { background: var(--parchment); color: var(--onyx); }
+
+/* ---------- Portada ---------- */
+.hero__proof { border-radius: 3px; }
+.hero__proof .stars, .stars { color: var(--saffron); }
+.hero__pillars { color: var(--parchment); font-style: normal; text-transform: uppercase; font-family: var(--sans); font-size: 13px; letter-spacing: .2em; font-weight: 500; }
+.hero__pillars li + li::before { color: var(--saffron); }
+.hero__badge { border-radius: 0; }
+
+/* ---------- Franja de nombres ---------- */
+.marquee__track { font-style: normal; text-transform: uppercase; font-weight: 300; letter-spacing: -.01em; color: var(--parchment); }
+.marquee__track i { color: var(--saffron); }
+.marquee__track { animation-duration: 27s; }
+
+/* ---------- Quiénes somos ---------- */
+.facts__n { color: var(--onyx); font-weight: 300; }
+
+/* ---------- Servicios ---------- */
+.services__grid { background: var(--stone); border-color: var(--stone); }
+.card:hover { background: var(--linen); }
+@media (hover: hover) {
+  .card:hover { transform: none; box-shadow: none; }
+  .card:hover .card__icon { transform: none; }
+}
+.card--feature { background: var(--linen); }
+.card--feature::before { background: var(--onyx); color: var(--parchment); border-radius: 3px; }
+.card__num { color: var(--walnut); }
+
+/* ---------- Charcuterie (oscuro) ---------- */
+.feature__copy { background: var(--roast); }
+
+/* ---------- Galería ---------- */
+.gallery__grid { gap: 1px; background: var(--stone); border: 1px solid var(--stone); }
+
+/* ---------- Historia ---------- */
+.chef__creds li { background: transparent; border-color: var(--stone); }
+.chef__creds strong { color: var(--onyx); }
+.chef__close { color: var(--onyx) !important; }
+.chef__verse { background: var(--linen); border-color: var(--stone); }
+.chef__verse p { color: var(--onyx) !important; }
+.chef__story strong { color: var(--saffron-ink); }
+
+/* ---------- Testimonios ---------- */
+.reviews * { box-shadow: none !important; }
+.reviews [class*="review"], .reviews blockquote, .reviews figure { border-radius: 0 !important; }
+
+/* ---------- Proceso ---------- */
+.steps span { background: var(--parchment); border-color: var(--onyx); color: var(--onyx); }
+.steps li::after { background: var(--onyx); }
+
+/* ---------- Planificador ---------- */
+.pchips button, .chips span { border-color: var(--stone); border-radius: 3px; color: var(--espresso); }
+.pchips button:hover { border-color: var(--onyx); color: var(--onyx); }
+.pchips button[aria-pressed="true"], .chips input:checked + span {
+  background: var(--onyx); color: var(--parchment); border-color: var(--onyx); box-shadow: none;
+}
+.pstep__label span { border-color: var(--onyx); color: var(--onyx); }
+.prange input { background: linear-gradient(90deg, var(--onyx) var(--fill, 14%), var(--stone) var(--fill, 14%)); }
+.prange input::-webkit-slider-thumb { background: var(--onyx); border-color: var(--parchment); box-shadow: 0 0 0 1px var(--onyx); }
+.prange input::-moz-range-thumb { background: var(--onyx); border-color: var(--parchment); box-shadow: 0 0 0 1px var(--onyx); }
+.prange output { color: var(--onyx); font-weight: 300; }
+.planner__card { background: var(--linen); border: 1px solid var(--stone); }
+.planner__meter { background: var(--stone); }
+.planner__meter span { background: var(--onyx); }
+.psum__list li { border-radius: 3px; animation: none; }
+.planner__wa { box-shadow: none; border-radius: 3px; }
+
+/* ---------- Formulario ---------- */
+.form { background: var(--linen); border-color: var(--stone); }
+.field input, .field select, .field textarea {
+  background: var(--parchment); border-color: var(--stone); border-radius: 3px; color: var(--onyx); color-scheme: light;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--onyx); box-shadow: none; }
+.field input::placeholder, .field textarea::placeholder { color: var(--walnut); }
+.contact-list svg { border-color: var(--stone); fill: var(--onyx); }
+
+/* ---------- Movimiento: más sobrio ---------- */
+.g:hover img { transform: scale(1.03); }
+
+/* ---------- Ajustes ---------- */
+/* La tarjeta de "Explora la mesa" es oscura: vuelve a los colores claros */
+.explore__card, .explore [class*="tip"], .explore [class*="panel"] {
+  --text: #f0e6d6; --muted: #cbbfac; --gold: var(--saffron); --gold-2: var(--saffron); --line: rgba(216, 203, 184, .3);
+  color: #f0e6d6; border-radius: 0 !important;
+}
+.hotspot span { background: var(--saffron); }
+
+/* Texto de lectura un poco más firme sobre el beige */
+.intro p, .services p, .explore p, .chef p, .reviews p, .process p, .planner p, .quote p, .section__sub { font-weight: 400; }
+
+/* Celular: las tarjetas de servicios no se salen */
+.services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 880px) { .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .card h3 { font-size: 19px; overflow-wrap: anywhere; hyphens: auto; }
+  .card { padding: 24px 16px; }
+}
+.explore__card { background: var(--roast) !important; }
+@media (max-width: 880px) {
+  .mobilebar { background: rgba(41, 38, 34, .97) !important; }
+  .mobilebar a { color: #f0e6d6 !important; border-color: rgba(216, 203, 184, .2) !important; }
+  .mobilebar .is-gold { background: var(--parchment) !important; color: var(--onyx) !important; }
+}
+@media (max-width: 880px) { .nav__toggle span { height: 1.5px; background: #f0e6d6; } }
