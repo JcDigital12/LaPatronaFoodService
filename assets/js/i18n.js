@@ -7,83 +7,62 @@
 (function () {
   const EN_TEXT = {
     ".skip": "Skip to content",
-    "#menu a": ["Services", "Charcuterie Bar", "Gallery", "My story", "Reviews", "Get a quote"],
+    "#menu a": ["Services", "Charcuterie Bar", "Gallery", "The chef", "Reviews", "Get a quote"],
 
-    ".hero__title": "The art of <em>serving</em><br>with elegance.",
-    ".hero__lead": "Catering and culinary experiences for family celebrations, corporate events and private gatherings, with every detail designed around your guests.",
-    ".hero__cta .btn--gold": "Request a quote",
-    ".hero__proof-t": "<strong>100% recommended</strong> on Facebook",
-    ".hero__badge-k": "Chef &amp; Founder",
-    ".marquee__track span": [
-      "Family events", "Corporate", "Private gatherings", "Charcuterie Mobile Bar", "Coffee station", "Welcome cocktail",
-      "Family events", "Corporate", "Private gatherings", "Charcuterie Mobile Bar", "Coffee station", "Welcome cocktail"
+    ".hero .kicker": "Catering &amp; Charcuterie Mobile Bar <span class=\"dot\">·</span> <span class=\"kicker__place\">Puerto Rico</span>",
+    ".hero__title": "Your guests will be talking about <em>this table.</em>",
+    ".hero__lead": "Chef Dayline Valle prepares and sets up the catering for your wedding, birthday or company event. You welcome your guests; we take care of the table.",
+    ".hero__cta .btn--red span": "Get a quote on WhatsApp",
+    ".hero__cta .btn--line span": "Plan your event",
+    ".proof__t": [
+      "<strong>100%</strong> recommend her on Facebook",
+      "<strong>Since 2020</strong> serving events",
+      "<strong>Trained chef</strong>, Escuela Hotelera graduate"
     ],
+    ".stamp__mid": "Est.<br>2020",
+    ".hero__sign": "<span>Chef &amp; founder</span>Dayline Valle",
 
-    ".intro__copy .eyebrow": "About us",
-    ".intro__copy .h2": "Experiences worth <em>remembering</em>.",
-    ".intro__copy > p:not(.eyebrow)": [
-      "<strong>La Patrona Food Service</strong> is a company dedicated to catering services and culinary experiences for every kind of occasion: family, corporate and private.",
-      "Our commitment is to deliver <span class=\"gold\">quality, elegance and flavor</span>, taking care of every detail to make each occasion a special experience."
-    ],
-    ".facts__t": [
-      "of clients recommend her on Facebook",
-      "the year La Patrona Food Service was born",
-      "services to build your event your way"
-    ],
-    ".intro__copy .link-arrow": "View services <span aria-hidden=\"true\">→</span>",
-
-    "#servicios .eyebrow": "Services",
+    "#servicios .label": "<span class=\"label__n\">01</span>The menu",
     "#servicios .h2": "Everything your event <em>needs</em>.",
-    "#servicios .section__sub": "We put together your proposal based on your event and your budget.",
-    ".card h3": ["Event catering", "Coffee station", "Charcuterie Mobile Bar", "Appetizer station", "Welcome cocktail", "Custom platters"],
-    ".card p": [
-      "Full-service catering for every kind of event: birthdays, weddings, baptisms, business meetings and more.",
-      "Coffee served from its own station for the whole event.",
-      "Our signature service: a bar of cheeses, fruit, cured meats and accompaniments set up at your event.",
+    "#servicios .head__sub": "Pick one or combine them. Tap <b>Add</b> and we’ll put together a proposal for your event and your budget.",
+    ".mitem__t": [
+      "Charcuterie Mobile Bar <span class=\"tag\">House signature</span>",
+      "Event catering", "Appetizer station", "Custom platters", "Coffee station", "Welcome cocktail"
+    ],
+    ".mitem__d": [
+      "A bar of cheeses, fruit, cured meats and accompaniments, set up at your event venue.",
+      "Full-service catering for birthdays, weddings, baptisms, business meetings and more.",
       "Assorted bites for your guests to snack on while they talk.",
-      "A drink to greet your guests as soon as they arrive.",
-      "Platters put together for the occasion and your guest count."
+      "Platters put together for the occasion and your guest count.",
+      "Coffee served from its own station for the whole event.",
+      "A drink to greet your guests as soon as they arrive."
     ],
+    ".menu__foot .btn span": "See my event",
 
-    "#charcuterie .eyebrow": "Signature service",
-    "#charcuterie .feature__copy > p:not(.eyebrow)": "Fine cheeses, fresh fruit and honey, served on wood with flowers and greenery. We bring it and set it up at your event venue.",
-    ".checks li": [
-      "Ideal for weddings, grand openings and corporate events",
-      "Can be combined with the coffee station and the welcome cocktail"
-    ],
-    "#charcuterie .btn": "Book the Charcuterie Bar",
+    "#charcuterie .label": "<span class=\"label__n\">02</span>Signature service",
+    ".feature__lead": "Fine cheeses, fresh fruit and honey, served on wood with flowers and greenery. We bring it and set it up at your event venue.",
+    ".feature__facts dt": ["Perfect for", "Pairs with"],
+    ".feature__facts dd": ["Weddings, grand openings and corporate events", "Coffee station and welcome cocktail"],
+    "#charcuterie .btn span": "Book the Charcuterie Bar",
 
-    "#galeria .eyebrow": "Gallery",
-    "#galeria .h2": "Our <em>tables</em>.",
+    "#explora .label": "<span class=\"label__n\">03</span>Explore the table",
+    "#explora .h2": "See every <em>detail</em>.",
+    "#explora .head__sub": "Tap the dots to see what goes into each part of one of our tables.",
+
+    "#galeria .label": "<span class=\"label__n\">04</span>Gallery",
+    "#galeria .h2": "Real tables, <em>from our events</em>.",
+    "#galeria .head__sub": "Tap a photo to see it larger.",
     ".g figcaption": [
-      "Charcuterie table", "Grazing board & desserts", "Meatballs in sauce", "Appetizer station",
-      "Charcuterie board", "Cheese board", "Mini cinnamon rolls", "Fruit & brie",
-      "Brie with honey", "Gourmet mini croissants"
+      "Charcuterie board", "Grazing board & desserts", "Meatballs in sauce", "Appetizer station",
+      "Brie with honey", "Cheese board", "Mini cinnamon rolls", "Gourmet mini croissants", "Fruit & brie"
     ],
+    ".gallery__more a": "More photos on Instagram <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
 
-    "#chef .eyebrow": "My story",
-    ".chef__quote": "“Flavor and Faith in every dish.”",
-    ".chef__creds li": [
-      "<strong>Culinary Arts Specialist</strong><span>Escuela Hotelera de San Juan, Mayagüez · 2018</span>",
-      "<strong>Founder of La Patrona</strong><span>Since 2020</span>"
-    ],
-    ".chef__story p": [
-      "My passion for cooking was born during a season of my life when circumstances pushed me to become independent. What began as a necessity turned into the discovery of a passion. I started cooking by watching videos, teaching myself and slowly discovering my culinary skills.",
-      "That desire to learn and grow led me to train professionally as a Culinary Arts Specialist at the Escuela Hotelera de San Juan, Mayagüez campus, where I completed my studies in 2018.",
-      "In 2020, La Patrona Food Service was born: a business that represents my story of effort, perseverance, growth and, above all, faith.",
-      "<strong>My CEO is God</strong>, because this vision was born in His heart before it became a reality in my hands. Inspired by the words of the prophet Habakkuk 2:2-3, I wrote the vision down and ran with it, as the Lord had commanded me, trusting that everything would be fulfilled in His perfect time.",
-      "Today I have the privilege of offering culinary experiences for family, corporate and private events, bringing flavor, quality, excellence and dedication to every table.",
-      "La Patrona Food Service is much more than a business; it is the testimony of a woman who found in the kitchen an opportunity to reinvent herself, grow and serve others, knowing that God can turn our most challenging seasons into opportunities full of purpose.",
-      "What once began out of necessity, I now live with passion, faith and purpose."
-    ],
-    ".chef__verse p": "“Though it tarry, wait for it; because it will surely come, it will not tarry.”",
-    ".chef__verse cite": "Habakkuk 2:3 (KJV)",
-
-    "#testimonios .eyebrow": "Reviews",
+    "#testimonios .label": "<span class=\"label__n\">05</span>Reviews",
     "#testimonios .h2": "What our <em>clients say</em>.",
-    ".reviews__score": "<span class=\"reviews__pct\">100%</span> recommend us · Facebook reviews",
+    ".reviews__pct-t": "recommend her on Facebook",
     ".review blockquote": [
-      "“I received La Patrona Food Service’s catering today. I give them 10 stars: excellent service, punctuality, presentation and, above all, flavor. Thank you for such excellent service!”",
+      "“I received La Patrona Food Service’s catering. I give them 10 stars: excellent service, punctuality, presentation and, above all, flavor. Thank you for such excellent service!”",
       "“Excellent service, very responsible and an impeccable presentation. 100% recommended!”",
       "“Excellent service, the food was very good with a delicious flavor, and the delivery was right on time. I recommend her with my eyes closed.”",
       "“Excellent service. Very good food. Highly recommended.”",
@@ -98,20 +77,49 @@
       "Business · 2025 · Translated",
       null
     ],
-    ".reviews__more a": "See all reviews on Facebook <span aria-hidden=\"true\">→</span>",
+    ".reviews__more a": "See all reviews on Facebook <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
 
-    ".services__more a": "Plan your event in 30 seconds <span aria-hidden=\"true\">→</span>",
-    "#explora .eyebrow": "Explore the table",
-    "#explora .h2": "Tap every <em>detail</em>.",
-    "#explora .section__sub": "Tap the golden dots to see what goes into each part of the table.",
-    "#video .eyebrow": "On video",
-    "#video .h2": "See it in <em>action</em>.",
-    "#video .video-sec__copy > p:not(.eyebrow)": "A half-minute tour of our charcuterie, appetizer and fruit tables, made from photos of our events.",
-    "#video .link-arrow": "See more on Instagram <span aria-hidden=\"true\">→</span>",
+    "#chef .label": "<span class=\"label__n\">06</span>The chef",
+    "#chef .h2": "What began out of necessity is now <em>passion, faith and purpose</em>.",
+    ".chef__photo figcaption": "Dayline Valle, chef and founder",
+    ".chef__lead": "Dayline taught herself to cook by watching videos, during a season when she had to make it on her own. She then graduated in Culinary Arts and founded La Patrona Food Service in 2020.",
+    ".chef__creds li": [
+      "<strong>Culinary Arts Specialist</strong><span>Escuela Hotelera de San Juan, Mayagüez · 2018</span>",
+      "<strong>Founder of La Patrona</strong><span>Since 2020</span>"
+    ],
+    ".chef__more-open": "Read her full story",
+    ".chef__more-close": "Close",
+    ".chef__story p": [
+      "My passion for cooking was born during a season of my life when circumstances pushed me to become independent. What began as a necessity turned into the discovery of a passion. I started cooking by watching videos, teaching myself and slowly discovering my culinary skills.",
+      "That desire to learn and grow led me to train professionally as a Culinary Arts Specialist at the Escuela Hotelera de San Juan, Mayagüez campus, where I completed my studies in 2018.",
+      "In 2020, La Patrona Food Service was born: a business that represents my story of effort, perseverance, growth and, above all, faith.",
+      "<strong>My CEO is God</strong>, because this vision was born in His heart before it became a reality in my hands. Inspired by the words of the prophet Habakkuk 2:2-3, I wrote the vision down and ran with it, as the Lord had commanded me, trusting that everything would be fulfilled in His perfect time.",
+      "Today I have the privilege of offering culinary experiences for family, corporate and private events, bringing flavor, quality, excellence and dedication to every table.",
+      "La Patrona Food Service is much more than a business; it is the testimony of a woman who found in the kitchen an opportunity to reinvent herself, grow and serve others, knowing that God can turn our most challenging seasons into opportunities full of purpose.",
+      "What once began out of necessity, I now live with passion, faith and purpose."
+    ],
+    ".chef__verse p": "“Though it tarry, wait for it; because it will surely come, it will not tarry.”",
+    ".chef__verse cite": "Habakkuk 2:3 (KJV)",
+
+    "#video .label": "<span class=\"label__n\">07</span>On video",
+    "#video .h2": "Half a minute <em>at our tables</em>.",
+    "#video .video-sec__copy > p:not(.label)": "A tour of our charcuterie, appetizer and fruit tables, made from photos of real events.",
+    "#video .link": "See more on Instagram <svg aria-hidden=\"true\"><use href=\"#i-arrow\"/></svg>",
     ".video-sec__play span": "Play with sound",
-    "#planifica .eyebrow": "Plan your event",
+
+    ".process .label": "<span class=\"label__n\">08</span>How it works",
+    ".process .h2": "From idea to table, <em>in four steps</em>.",
+    ".steps h3": ["Tell us about your event", "Receive your proposal", "We confirm the details", "Enjoy your event"],
+    ".steps p": [
+      "Date, venue, type of event and number of guests.",
+      "We put together a menu and setup tailored to what you’re looking for.",
+      "We fine-tune everything with you so nothing is left to chance.",
+      "We take care of everything. You just welcome your guests."
+    ],
+
+    "#planifica .label": "<span class=\"label__n\">09</span>Plan your event",
     "#planifica .h2": "Design it in <em>30 seconds</em>.",
-    "#planifica .section__sub": "Pick what you have in mind and we’ll prepare a custom proposal.",
+    "#planifica .head__sub": "Pick what you have in mind and send it on WhatsApp. We’ll reply with a custom proposal.",
     ".pstep__label": [
       "<span>1</span> What are you celebrating?",
       "<span>2</span> How many guests?",
@@ -120,28 +128,18 @@
     '.pchips[data-group="tipo"] button': ["Wedding", "Birthday", "Corporate", "Family", "Private", "Other"],
     '.pchips[data-group="servicios"] button': ["Catering", "Charcuterie Bar", "Coffee station", "Appetizers", "Welcome cocktail", "Platters"],
     ".planner__title": "Your event",
-    ".planner__wa span": "Send via WhatsApp",
-    ".planner__fill": "Fill out my quote",
+    ".planner__wa span": "Send on WhatsApp",
+    ".planner__fill": "I’d rather fill out the form",
 
-    ".process .eyebrow": "How we work",
-    ".process .h2": "Simple, from start <em>to finish</em>.",
-    ".steps h3": ["Tell us about your event", "Receive your proposal", "We confirm the details", "Enjoy your event"],
-    ".steps p": [
-      "Date, venue, type of event and number of guests.",
-      "We design a menu and setup tailored to what you’re looking for.",
-      "We fine-tune everything with you so nothing is left to chance.",
-      "We take care of everything. You just welcome your guests."
-    ],
-
-    "#cotizar .eyebrow": "Quote",
+    "#cotizar .label": "<span class=\"label__n\">10</span>Quote",
     "#cotizar .h2": "Let’s make your event <em>unforgettable</em>.",
-    ".quote__intro > p:not(.eyebrow)": "Fill out the form and we’ll get back to you with a personalized proposal. If you prefer, call or message us directly.",
+    ".quote__lead": "Fill out the form and we’ll get back to you with a personalized proposal. If you prefer, call or message us directly.",
     ".contact-list a > span": [
       "<small>Phone</small>787-922-6021",
       "<small>WhatsApp</small>Message us",
       "<small>Email</small>patronafoodservice@gmail.com",
-      "<small>Facebook</small>La Patrona Food Service",
-      "<small>Instagram</small>@lapatronafoodservice"
+      "<small>Instagram</small>@lapatronafoodservice",
+      "<small>Facebook</small>La Patrona Food Service"
     ],
     ".field > span": [
       "Full name *", "Phone *", "Email *", "Event type *", "Event date",
@@ -153,9 +151,11 @@
     ".form button[type=submit]": "Send request",
     ".form__note": "We’ll get back to you as soon as possible. Your information is only used to contact you about your event.",
 
-    ".footer__tag": "Flavor and Faith in every dish",
-    ".footer__copy": "© <span id=\"year\"></span> La Patrona Food Service · Chef Dayline Valle. All rights reserved.",
-    ".mobilebar a": ["Call", "WhatsApp", "Quote"],
+    ".footer__tag": "Flavor and Faith <em>in every dish.</em>",
+    ".footer__h": ["Contact", "Follow us", "Service"],
+    ".footer__p": "Catering and Charcuterie Mobile Bar for events in Puerto Rico.",
+    ".footer__copy": "© <span id=\"year\"></span> La Patrona Food Service · Chef Dayline Valle",
+    ".mobilebar a span": ["Call", "Quote on WhatsApp"],
     ".wa-float span": "Let’s talk"
   };
 
@@ -165,9 +165,7 @@
     ".nav__brand": { "aria-label": "La Patrona Food Service, home" },
     "#navToggle": { "aria-label": "Open menu" },
     "#menu": { "aria-label": "Main" },
-    ".hero__photo img": { alt: "Chef Dayline Valle in a red chef coat, smiling with her arms crossed" },
-    ".intro__img img": { alt: "Platter of grapes, strawberries and blueberries garnished with an orchid" },
-    "#charcuterie img": { alt: "Round bread bowl filled with dip, garnished with an orchid next to the Charcuterie sign" },
+    ".hero__chef img": { alt: "Chef Dayline Valle in a red chef coat, smiling with her arms crossed" },
     "#lightbox": { "aria-label": "Gallery" },
     ".lightbox__close": { "aria-label": "Close" },
     ".lightbox__prev": { "aria-label": "Previous" },
@@ -180,25 +178,27 @@
     "#explora .explore__stage img": { alt: "La Patrona charcuterie table with salami roses, grapes, cheeses, pistachios and orchids" },
     ".g img": {
       alt: [
-        "Charcuterie table with salami roses, grapes, cheeses, pistachios and orchids",
+        "Charcuterie board with grapes, a salami rose, fruit and cheeses",
         "Board of cheeses, fruit and cured meats next to dessert cups",
         "Meatballs in sauce served in a chafing dish with an orchid",
         "Basket of croissants on a wooden crate next to cinnamon rolls",
-        "Charcuterie board with grapes, a salami rose, fruit and cheeses",
+        "Brie cheese fanned out with cherry tomatoes and honey",
         "Round board of fanned cheeses with a pepperoni rose",
         "Glazed mini cinnamon rolls garnished with an orchid",
-        "Platter of strawberries, blueberries, blackberries, grapes and orange next to brie",
-        "Brie cheese fanned out with cherry tomatoes and honey",
-        "Ham and cheese mini croissants topped with cherry tomatoes"
+        "Ham and cheese mini croissants topped with cherry tomatoes",
+        "Platter of strawberries, blueberries, blackberries, grapes and orange next to brie"
       ]
     },
     ".chef__photo img": { alt: "Portrait of Chef Dayline Valle" },
     ".stars": { "aria-label": "5 out of 5" },
-    ".footer__links": { "aria-label": "Contact" },
     ".mobilebar": { "aria-label": "Quick contact" },
     ".lang": { "aria-label": "Language" },
     ".wa-float": { "aria-label": "Message us on WhatsApp", href: WA_EN },
     '.contact-list a[data-track="contacto_whatsapp"]': { href: WA_EN },
+    '.hero__cta a[data-track="hero_whatsapp"]': { href: WA_EN },
+    '.mobilebar a.is-main': { href: WA_EN },
+    ".hero__food img": { alt: "Charcuterie table with salami roses, grapes and orchids" },
+    ".footer__links": { "aria-label": ["Contact", "Social"] },
     'meta[name="description"]': { content: "Catering and culinary experiences by Chef Dayline Valle for family, corporate and private events in Puerto Rico. Charcuterie Mobile Bar, coffee station, appetizers and welcome cocktails." }
   };
 
