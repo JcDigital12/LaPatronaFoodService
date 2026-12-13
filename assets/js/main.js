@@ -169,39 +169,6 @@ const lang = () => (document.documentElement.lang === "en" ? "en" : "es");
 const onLangChange = (fn) =>
   new MutationObserver(fn).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-// ---- Barra de progreso dorada ----
-(function progressBar() {
-  const bar = document.querySelector(".progress span");
-  if (!bar) return;
-  const update = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
-  };
-  update();
-  addEventListener("scroll", update, { passive: true });
-  addEventListener("resize", update);
-})();
-
-// ---- Números que cuentan ----
-(function counters() {
-  const els = document.querySelectorAll("[data-count]");
-  if (!els.length || reduceMotion || !("IntersectionObserver" in window)) return;
-  const run = (el) => {
-    const to = +el.dataset.count, from = +(el.dataset.from || 0), suf = el.dataset.suffix || "";
-    const t0 = performance.now(), dur = 1600;
-    const step = (now) => {
-      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(from + (to - from) * e) + suf;
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (e.isIntersecting) { run(e.target); io.unobserve(e.target); }
-  }), { threshold: .6 });
-  els.forEach((el) => { el.textContent = (el.dataset.from || 0) + (el.dataset.suffix || ""); io.observe(el); });
-})();
-
 // ---- Video del Charcuterie: solo se reproduce cuando se ve ----
 (function featureVideo() {
   const v = document.querySelector(".feature__video");
@@ -239,19 +206,6 @@ const onLangChange = (fn) =>
   onLangChange(setLang);
 })();
 
-// ---- Foto de portada con relieve al mover el mouse ----
-(function heroTilt() {
-  const ph = document.querySelector(".hero__photo");
-  if (!ph || reduceMotion || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const hero = document.querySelector(".hero");
-  hero.addEventListener("mousemove", (e) => {
-    const r = hero.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    ph.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`;
-  });
-  hero.addEventListener("mouseleave", () => { ph.style.transform = ""; });
-})();
-
 // ---- Arma tu evento ----
 (function planner() {
   const root = document.getElementById("planifica");
@@ -265,22 +219,26 @@ const onLangChange = (fn) =>
     es: {
       tipos: { Boda: "Boda", "Cumpleaños": "Cumpleaños", Corporativo: "Evento corporativo", Familiar: "Actividad familiar", Privado: "Evento privado", Otro: "Tu evento" },
       servicios: { Catering: "Catering", "Charcuterie Mobile Bar": "Charcuterie Bar", "Estación de café": "Estación de café", "Estación de entremeses": "Entremeses", "Cóctel de bienvenida": "Cóctel de bienvenida", "Bandejas personalizadas": "Bandejas" },
-      empty: "Escoge qué celebras para empezar ✨",
+      empty: "Escoge qué celebras para empezar.",
       guests: (n) => `para ${n}${n >= 300 ? "+" : ""} invitados`,
       noServ: "Aún no has escogido servicios",
       msg: (t, n, s) => `¡Hola! Quiero cotizar un evento con La Patrona Food Service.\n\n• Evento: ${t}\n• Invitados: ${n}\n• Servicios: ${s}\n\n¿Me pueden enviar una propuesta?`,
       none: "Por definir",
       note: (t, n, s) => `Armé mi evento en la página: ${t}, ${n} invitados. Servicios: ${s}.`,
+      count: (n) => n ? `Llevas <strong>${n} ${n === 1 ? "servicio" : "servicios"}</strong> en tu evento.` : "Aún no has añadido nada.",
+      added: "Añadido", add: "Añadir",
     },
     en: {
       tipos: { Boda: "Wedding", "Cumpleaños": "Birthday", Corporativo: "Corporate event", Familiar: "Family gathering", Privado: "Private event", Otro: "Your event" },
       servicios: { Catering: "Catering", "Charcuterie Mobile Bar": "Charcuterie Bar", "Estación de café": "Coffee station", "Estación de entremeses": "Appetizers", "Cóctel de bienvenida": "Welcome cocktail", "Bandejas personalizadas": "Platters" },
-      empty: "Pick what you're celebrating to start ✨",
+      empty: "Pick what you're celebrating to start.",
       guests: (n) => `for ${n}${n >= 300 ? "+" : ""} guests`,
       noServ: "No services picked yet",
       msg: (t, n, s) => `Hi! I'd like a quote for an event with La Patrona Food Service.\n\n• Event: ${t}\n• Guests: ${n}\n• Services: ${s}\n\nCould you send me a proposal?`,
       none: "To be decided",
       note: (t, n, s) => `I planned my event on the website: ${t}, ${n} guests. Services: ${s}.`,
+      count: (n) => n ? `You have <strong>${n} ${n === 1 ? "service" : "services"}</strong> in your event.` : "Nothing added yet.",
+      added: "Added", add: "Add",
     },
   };
 
@@ -304,7 +262,22 @@ const onLangChange = (fn) =>
     const tipoTxt = state.tipo ? t.tipos[state.tipo] : t.none;
     const servTxt = serv.length ? serv.map((s) => t.servicios[s]).join(", ") : t.none;
     wa.href = "https://wa.me/17879226021?text=" + encodeURIComponent(t.msg(tipoTxt, out.textContent, servTxt));
+    // La carta de servicios refleja lo escogido
+    document.querySelectorAll("[data-add]").forEach((b) => {
+      const on = state.servicios.has(b.dataset.add);
+      b.setAttribute("aria-pressed", on);
+      b.querySelector("span").textContent = on ? t.added : t.add;
+    });
+    const count = document.getElementById("menuCount");
+    if (count) count.innerHTML = t.count(serv.length);
   };
+  const chip = (v) => root.querySelector(`.pchips[data-multi] button[data-value="${v}"]`);
+  document.querySelectorAll("[data-add]").forEach((b) =>
+    b.addEventListener("click", () => { const c = chip(b.dataset.add); if (c) c.click(); track("carta_anadir"); })
+  );
+  document.querySelectorAll("[data-preset]").forEach((a) =>
+    a.addEventListener("click", () => { const c = chip(a.dataset.preset); if (c && c.getAttribute("aria-pressed") !== "true") c.click(); })
+  );
 
   root.querySelectorAll(".pchips").forEach((group) => {
     const multi = group.hasAttribute("data-multi");
@@ -347,27 +320,6 @@ const onLangChange = (fn) =>
   onLangChange(render);
 })();
 
-// ---- Entrada de lujo: se quita sola (máximo 2.5 s, por si algo tarda) ----
-(function intro() {
-  const html = document.documentElement;
-  if (!html.classList.contains("intro")) return;
-  const t0 = performance.now();
-  const done = () => setTimeout(() => html.classList.add("intro-done"), Math.max(0, 1150 - (performance.now() - t0)));
-  if (document.readyState === "complete") done(); else addEventListener("load", done, { once: true });
-  setTimeout(() => html.classList.add("intro-done"), 2500);
-})();
-
-// ---- Video de fondo de la portada ----
-(function heroVideo() {
-  const v = document.querySelector(".hero__bg");
-  if (!v) return;
-  if (reduceMotion) { v.removeAttribute("autoplay"); v.pause(); return; }
-  if (!("IntersectionObserver" in window)) return;
-  new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
-  })).observe(v);
-})();
-
 // ---- Aviso de temporada (cambia solo según el mes) ----
 (function promoBar() {
   const bar = document.getElementById("promo");
@@ -375,14 +327,14 @@ const onLangChange = (fn) =>
   const m = new Date().getMonth() + 1; // 1 = enero
   // [id, español, inglés] — para cambiar un mensaje, edita esta lista
   const SEASONS = [
-    [[11, 12], "navidad", "🎄 Reserva temprano tu fiesta de Navidad<strong> · Arma tu evento →</strong>", "🎄 Book your holiday party early<strong> · Plan your event →</strong>"],
-    [[1], "anonuevo", "✨ Empieza el año celebrando<strong> · Reserva tu evento →</strong>", "✨ Start the year celebrating<strong> · Book your event →</strong>"],
-    [[2], "sanvalentin", "💝 San Valentín: sorprende con una mesa de charcutería<strong> · Cotiza →</strong>", "💝 Valentine's: surprise them with a charcuterie table<strong> · Get a quote →</strong>"],
-    [[3, 4], "primavera", "🌸 Temporada de celebraciones<strong> · Reserva tu fecha →</strong>", "🌸 Celebration season<strong> · Book your date →</strong>"],
-    [[5], "madres", "💐 Día de las Madres: celébrala con una mesa especial<strong> · Cotiza →</strong>", "💐 Mother's Day: celebrate her with a special table<strong> · Get a quote →</strong>"],
-    [[6], "graduaciones", "🎓 Graduaciones y Día de los Padres<strong> · Reserva tu fecha →</strong>", "🎓 Graduations and Father's Day<strong> · Book your date →</strong>"],
-    [[7, 8], "verano", "☀️ Verano de eventos<strong> · Reserva tu fecha →</strong>", "☀️ Summer of events<strong> · Book your date →</strong>"],
-    [[9, 10], "findeano", "🍂 Planifica desde ya tus fiestas de fin de año<strong> · Cotiza →</strong>", "🍂 Start planning your year-end parties<strong> · Get a quote →</strong>"],
+    [[11, 12], "navidad", "Reserva temprano tu fiesta de Navidad<strong> · Arma tu evento →</strong>", "Book your holiday party early<strong> · Plan your event →</strong>"],
+    [[1], "anonuevo", "Empieza el año celebrando<strong> · Reserva tu evento →</strong>", "Start the year celebrating<strong> · Book your event →</strong>"],
+    [[2], "sanvalentin", "San Valentín: sorprende con una mesa de charcutería<strong> · Cotiza →</strong>", "Valentine's: surprise them with a charcuterie table<strong> · Get a quote →</strong>"],
+    [[3, 4], "primavera", "Temporada de celebraciones<strong> · Reserva tu fecha →</strong>", "Celebration season<strong> · Book your date →</strong>"],
+    [[5], "madres", "Día de las Madres: celébrala con una mesa especial<strong> · Cotiza →</strong>", "Mother's Day: celebrate her with a special table<strong> · Get a quote →</strong>"],
+    [[6], "graduaciones", "Graduaciones y Día de los Padres<strong> · Reserva tu fecha →</strong>", "Graduations and Father's Day<strong> · Book your date →</strong>"],
+    [[7, 8], "verano", "Verano de eventos<strong> · Reserva tu fecha →</strong>", "Summer of events<strong> · Book your date →</strong>"],
+    [[9, 10], "findeano", "Planifica desde ya tus fiestas de fin de año<strong> · Cotiza →</strong>", "Start planning your year-end parties<strong> · Get a quote →</strong>"],
   ];
   const season = SEASONS.find((s) => s[0].includes(m));
   if (!season) return;
